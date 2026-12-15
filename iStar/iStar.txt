@@ -1,0 +1,1027 @@
+{
+  "actors": [
+    {
+      "id": "a-driver",
+      "text": "Kierowca",
+      "type": "istar.Role",
+      "x": 60,
+      "y": 60,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": [
+        {
+          "id": "d-goal-main",
+          "text": "Skorzystanie z usługi parkingowej i ładowania EV",
+          "type": "istar.Goal",
+          "x": 461,
+          "y": 131,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-task-gate",
+          "text": "Podjazd pod szlaban wjazdowy / wyjazdowy",
+          "type": "istar.Task",
+          "x": 85,
+          "y": 244,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-task-led",
+          "text": "Przejazd według wskazań tablic LED i zajęcie miejsca",
+          "type": "istar.Task",
+          "x": 916,
+          "y": 277,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-task-plate",
+          "text": "Podanie numeru rejestracyjnego (ładowarka / kasa / aplikacja)",
+          "type": "istar.Task",
+          "x": 296,
+          "y": 299,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-task-pay",
+          "text": "Opłacenie usługi (gotówką / kartą w kasie lub online)",
+          "type": "istar.Task",
+          "x": 526,
+          "y": 295,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-task-exit",
+          "text": "Wyjazd z parkingu w ciągu 15 minut od opłaty",
+          "type": "istar.Task",
+          "x": 918,
+          "y": 158,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-task-claim",
+          "text": "Zgłoszenie reklamacji (do 14 dni od zdarzenia)",
+          "type": "istar.Task",
+          "x": 1092,
+          "y": 97,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-qual-comfort",
+          "text": "Wygoda parkowania",
+          "type": "istar.Quality",
+          "x": 1175,
+          "y": 324,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "d-res-money",
+          "text": "Gotówka lub środki bezgotówkowe",
+          "type": "istar.Resource",
+          "x": 784,
+          "y": 330,
+          "customProperties": {
+            "Description": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-admin",
+      "text": "Operator Parkingu / Administrator",
+      "type": "istar.Role",
+      "x": 1780,
+      "y": 183,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": [
+        {
+          "id": "adm-goal-main",
+          "text": "Utrzymanie ciągłości ruchu i obsługa wyjątków",
+          "type": "istar.Goal",
+          "x": 2037,
+          "y": 315,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "adm-task-reg",
+          "text": "Ręczna rejestracja wjazdu i korekta danych w bazie",
+          "type": "istar.Task",
+          "x": 1844,
+          "y": 459,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "adm-task-barrier",
+          "text": "Zdalne lub ręczne otwarcie szlabanu",
+          "type": "istar.Task",
+          "x": 2303,
+          "y": 342,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "adm-task-claims",
+          "text": "Weryfikacja logów i rozstrzygnięcie reklamacji",
+          "type": "istar.Task",
+          "x": 1796,
+          "y": 309,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "adm-qual-service",
+          "text": "Wysoka przepustowość i jakość obsługi",
+          "type": "istar.Quality",
+          "x": 2024,
+          "y": 199,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "adm-res-panel",
+          "text": "Aplikacja internetowa (Panel administratora)",
+          "type": "istar.Resource",
+          "x": 2099,
+          "y": 454,
+          "customProperties": {
+            "Description": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-system",
+      "text": "System ParkFlow",
+      "type": "istar.Agent",
+      "x": 836,
+      "y": 732,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": [
+        {
+          "id": "sys-goal-access",
+          "text": "Automatyczna obsługa wjazdu, nawigacji i wyjazdu",
+          "type": "istar.Goal",
+          "x": 1734,
+          "y": 930,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-goal-billing",
+          "text": "Obsługa ładowania EV i rozliczanie usług",
+          "type": "istar.Goal",
+          "x": 910,
+          "y": 1361,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-task-anpr",
+          "text": "Odczyt tablicy rejestracyjnej kamerą ANPR",
+          "type": "istar.Task",
+          "x": 1947,
+          "y": 850,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-task-gate",
+          "text": "Weryfikacja sesji pojazdu i sterowanie szlabanem",
+          "type": "istar.Task",
+          "x": 1462,
+          "y": 947,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-task-iot",
+          "text": "Monitorowanie czujników IoT i aktualizacja tablic LED",
+          "type": "istar.Task",
+          "x": 1265,
+          "y": 774,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-task-ev",
+          "text": "Autoryzacja sesji i pomiar energii EV (OCPP)",
+          "type": "istar.Task",
+          "x": 1821,
+          "y": 1280,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-task-calc",
+          "text": "Wyliczenie należności za postój i ładowanie",
+          "type": "istar.Task",
+          "x": 853,
+          "y": 914,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-task-receipt",
+          "text": "Wystawienie e-paragonu i wyjazdowego kodu QR",
+          "type": "istar.Task",
+          "x": 1043,
+          "y": 1100,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-task-gdpr",
+          "text": "Lokalny zapis zdarzeń i usuwanie danych po 30 dniach",
+          "type": "istar.Task",
+          "x": 1607,
+          "y": 1072,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-res-db",
+          "text": "Lokalna baza danych i logi zdarzeń",
+          "type": "istar.Resource",
+          "x": 1283,
+          "y": 1110,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-qual-ml",
+          "text": "Pewność odczytu kamery ANPR >= 85%",
+          "type": "istar.Quality",
+          "x": 2103,
+          "y": 732,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "sys-qual-offline",
+          "text": "Autonomia lokalna i wysoka dostępność (praca offline)",
+          "type": "istar.Quality",
+          "x": 1877,
+          "y": 1065,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "a216e38b-13c0-428c-af21-2507b236175f",
+          "text": "Zgodność z przepisami fiskalnymi",
+          "type": "istar.Quality",
+          "x": 1170,
+          "y": 1270,
+          "customProperties": {
+            "Description": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-payment",
+      "text": "Operator Płatności",
+      "type": "istar.Agent",
+      "x": 189,
+      "y": 975,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": [
+        {
+          "id": "pay-goal",
+          "text": "Realizacja transakcji bezgotówkowych",
+          "type": "istar.Goal",
+          "x": 214,
+          "y": 1056,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "pay-task",
+          "text": "Przetworzenie i autoryzacja płatności",
+          "type": "istar.Task",
+          "x": 367,
+          "y": 1002,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "pay-qual",
+          "text": "Zgodność ze standardem PCI-DSS",
+          "type": "istar.Quality",
+          "x": 328,
+          "y": 1151,
+          "customProperties": {
+            "Description": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-energy",
+      "text": "Dostawca Energii",
+      "type": "istar.Agent",
+      "x": 2503,
+      "y": 891,
+      "customProperties": {
+        "Description": ""
+      },
+      "nodes": [
+        {
+          "id": "en-goal",
+          "text": "Zapewnienie ciągłości zasilania stacji EV",
+          "type": "istar.Goal",
+          "x": 2799,
+          "y": 1027,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "en-task",
+          "text": "Dostarczanie energii elektrycznej (kWh)",
+          "type": "istar.Task",
+          "x": 2637,
+          "y": 906,
+          "customProperties": {
+            "Description": ""
+          }
+        },
+        {
+          "id": "en-qual",
+          "text": "Stabilność dostaw mocy",
+          "type": "istar.Quality",
+          "x": 2583,
+          "y": 1045,
+          "customProperties": {
+            "Description": ""
+          }
+        }
+      ]
+    }
+  ],
+  "orphans": [],
+  "dependencies": [
+    {
+      "id": "dep-barrier",
+      "text": "Otwarcie szlabanu (ANPR / kod QR)",
+      "type": "istar.Goal",
+      "x": 321,
+      "y": 670,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "d-task-gate",
+      "target": "sys-task-gate"
+    },
+    {
+      "id": "dep-plate",
+      "text": "Wpisany numer rejestracyjny",
+      "type": "istar.Resource",
+      "x": 847,
+      "y": 609,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "sys-task-calc",
+      "target": "d-task-plate"
+    },
+    {
+      "id": "dep-amount",
+      "text": "Wyliczona kwota i e-paragon z kodem QR",
+      "type": "istar.Resource",
+      "x": 1036,
+      "y": 578,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "d-task-pay",
+      "target": "sys-task-receipt"
+    },
+    {
+      "id": "dep-claim",
+      "text": "Rozstrzygnięcie reklamacji",
+      "type": "istar.Goal",
+      "x": 1509,
+      "y": 330,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "d-task-claim",
+      "target": "adm-task-claims"
+    },
+    {
+      "id": "dep-alerts",
+      "text": "Alerty błędów kamer ANPR, duplikatów i awarii szlabanu",
+      "type": "istar.Resource",
+      "x": 1739,
+      "y": 607,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "adm-task-reg",
+      "target": "sys-task-gate"
+    },
+    {
+      "id": "dep-logs",
+      "text": "Logi systemowe i nagrania z 30 dni",
+      "type": "istar.Resource",
+      "x": 1453,
+      "y": 575,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "adm-task-claims",
+      "target": "sys-res-db"
+    },
+    {
+      "id": "dep-pay",
+      "text": "Autoryzacja płatności bezgotówkowej",
+      "type": "istar.Task",
+      "x": 574,
+      "y": 991,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "sys-task-receipt",
+      "target": "pay-task"
+    },
+    {
+      "id": "dep-power",
+      "text": "Energia elektryczna do stacji EV",
+      "type": "istar.Resource",
+      "x": 2309,
+      "y": 999,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "sys-task-ev",
+      "target": "en-task"
+    },
+    {
+      "id": "b0711256-2a35-4006-8633-9729d5f4569e",
+      "text": "Informacja o wolnych miejscach na tablicach LED",
+      "type": "istar.Resource",
+      "x": 1241,
+      "y": 524,
+      "customProperties": {
+        "Description": ""
+      },
+      "source": "d-task-led",
+      "target": "sys-task-iot"
+    }
+  ],
+  "links": [
+    {
+      "id": "9275d205-1213-4e3a-a0a4-9ac911c52826",
+      "type": "istar.DependencyLink",
+      "source": "b0711256-2a35-4006-8633-9729d5f4569e",
+      "target": "sys-task-iot"
+    },
+    {
+      "id": "8a4b5774-9d9b-45b3-8b64-01288fb7674d",
+      "type": "istar.DependencyLink",
+      "source": "d-task-led",
+      "target": "b0711256-2a35-4006-8633-9729d5f4569e"
+    },
+    {
+      "id": "ebff1bb6-e33f-4510-92b0-7e0e533d97af",
+      "type": "istar.DependencyLink",
+      "source": "dep-power",
+      "target": "en-task"
+    },
+    {
+      "id": "f52f5b12-efad-494f-ac54-37833594e7df",
+      "type": "istar.DependencyLink",
+      "source": "sys-task-ev",
+      "target": "dep-power"
+    },
+    {
+      "id": "fa1de1b6-2d4b-452e-b068-4c183e60c4e3",
+      "type": "istar.DependencyLink",
+      "source": "dep-pay",
+      "target": "pay-task"
+    },
+    {
+      "id": "7706d016-58fa-437a-83e8-b83c78a148e8",
+      "type": "istar.DependencyLink",
+      "source": "sys-task-receipt",
+      "target": "dep-pay"
+    },
+    {
+      "id": "8a2c206b-3129-4d5c-8d8e-b754801a076e",
+      "type": "istar.DependencyLink",
+      "source": "dep-logs",
+      "target": "sys-res-db"
+    },
+    {
+      "id": "5e8a07b9-7d14-4b18-a575-fbb857787920",
+      "type": "istar.DependencyLink",
+      "source": "adm-task-claims",
+      "target": "dep-logs"
+    },
+    {
+      "id": "fd358074-555e-4a92-9cf2-893ec8c9c5ad",
+      "type": "istar.DependencyLink",
+      "source": "dep-alerts",
+      "target": "sys-task-gate"
+    },
+    {
+      "id": "18b3185b-d2de-476d-8d00-04c9bb3dab6d",
+      "type": "istar.DependencyLink",
+      "source": "adm-task-reg",
+      "target": "dep-alerts"
+    },
+    {
+      "id": "e597c26b-36c1-46e1-bc7f-737e70e3c73d",
+      "type": "istar.DependencyLink",
+      "source": "dep-claim",
+      "target": "adm-task-claims"
+    },
+    {
+      "id": "2ca7ca55-f60d-4b25-9c0b-76b5ebaa9a7e",
+      "type": "istar.DependencyLink",
+      "source": "d-task-claim",
+      "target": "dep-claim"
+    },
+    {
+      "id": "a53f5172-d819-4cf2-a87d-071ad0bb7268",
+      "type": "istar.DependencyLink",
+      "source": "dep-amount",
+      "target": "sys-task-receipt"
+    },
+    {
+      "id": "a683bf44-5f78-4ad5-b3f5-ed588e281519",
+      "type": "istar.DependencyLink",
+      "source": "d-task-pay",
+      "target": "dep-amount"
+    },
+    {
+      "id": "a6e73b2a-5206-435f-b513-a070b28dc7e0",
+      "type": "istar.DependencyLink",
+      "source": "dep-plate",
+      "target": "d-task-plate"
+    },
+    {
+      "id": "264378c8-700d-4cfc-9a6c-41133b645e91",
+      "type": "istar.DependencyLink",
+      "source": "sys-task-calc",
+      "target": "dep-plate"
+    },
+    {
+      "id": "36608f0a-2f4b-400a-a6f6-92160c9e9d1d",
+      "type": "istar.DependencyLink",
+      "source": "dep-barrier",
+      "target": "sys-task-gate"
+    },
+    {
+      "id": "53a5295f-4bb3-45af-a44e-fe1f5f4f7201",
+      "type": "istar.DependencyLink",
+      "source": "d-task-gate",
+      "target": "dep-barrier"
+    },
+    {
+      "id": "6839ea65-72a7-4488-8ed5-6e351ff83269",
+      "type": "istar.AndRefinementLink",
+      "source": "d-task-gate",
+      "target": "d-goal-main"
+    },
+    {
+      "id": "a1aceff7-833d-4054-bde5-e1928da46130",
+      "type": "istar.AndRefinementLink",
+      "source": "d-task-led",
+      "target": "d-goal-main"
+    },
+    {
+      "id": "2bc9435e-dda2-4f4b-b7ba-4c2b4cb2af29",
+      "type": "istar.AndRefinementLink",
+      "source": "d-task-plate",
+      "target": "d-goal-main"
+    },
+    {
+      "id": "9aebfed4-e993-4203-9b9e-483027edbc92",
+      "type": "istar.AndRefinementLink",
+      "source": "d-task-pay",
+      "target": "d-goal-main"
+    },
+    {
+      "id": "9b01c0fc-1f45-45d2-b861-7d211d97f083",
+      "type": "istar.AndRefinementLink",
+      "source": "d-task-exit",
+      "target": "d-goal-main"
+    },
+    {
+      "id": "376ea5ab-6d1f-472f-a3bf-06bd33466261",
+      "type": "istar.NeededByLink",
+      "source": "d-res-money",
+      "target": "d-task-pay"
+    },
+    {
+      "id": "7c9cf021-b7e7-4f98-acea-44a004f1798f",
+      "type": "istar.ContributionLink",
+      "source": "d-task-led",
+      "target": "d-qual-comfort",
+      "label": "help"
+    },
+    {
+      "id": "8d08e5e7-db46-407b-99f1-26af563a4a22",
+      "type": "istar.AndRefinementLink",
+      "source": "adm-task-reg",
+      "target": "adm-goal-main"
+    },
+    {
+      "id": "6360e7ee-c3d5-449b-8069-bc8f6c306fe7",
+      "type": "istar.AndRefinementLink",
+      "source": "adm-task-barrier",
+      "target": "adm-goal-main"
+    },
+    {
+      "id": "e221a085-1730-41a3-a103-1a224815aa14",
+      "type": "istar.AndRefinementLink",
+      "source": "adm-task-claims",
+      "target": "adm-goal-main"
+    },
+    {
+      "id": "a3a8ce5e-15df-4830-8263-33e918c8b471",
+      "type": "istar.NeededByLink",
+      "source": "adm-res-panel",
+      "target": "adm-task-reg"
+    },
+    {
+      "id": "700a5316-c530-491a-88ed-5e3f30f037f4",
+      "type": "istar.NeededByLink",
+      "source": "adm-res-panel",
+      "target": "adm-task-barrier"
+    },
+    {
+      "id": "8df6bb5f-86f6-4b42-958a-d949ba48bcbe",
+      "type": "istar.NeededByLink",
+      "source": "adm-res-panel",
+      "target": "adm-task-claims"
+    },
+    {
+      "id": "c0f9fb44-5bf3-4dc7-83d4-e827f9da52c7",
+      "type": "istar.ContributionLink",
+      "source": "adm-task-barrier",
+      "target": "adm-qual-service",
+      "label": "help"
+    },
+    {
+      "id": "36237aba-4094-4deb-bd10-a53b98d85619",
+      "type": "istar.ContributionLink",
+      "source": "adm-task-claims",
+      "target": "adm-qual-service",
+      "label": "help"
+    },
+    {
+      "id": "4ea77ac8-2c66-46ad-b4cf-bf45f7ba12f4",
+      "type": "istar.AndRefinementLink",
+      "source": "sys-task-anpr",
+      "target": "sys-goal-access"
+    },
+    {
+      "id": "3996a663-736d-4a32-9045-eb4e981de185",
+      "type": "istar.AndRefinementLink",
+      "source": "sys-task-gate",
+      "target": "sys-goal-access"
+    },
+    {
+      "id": "e1d736db-b316-488c-9cba-699eaf23cd3e",
+      "type": "istar.AndRefinementLink",
+      "source": "sys-task-iot",
+      "target": "sys-goal-access"
+    },
+    {
+      "id": "14728120-ca58-45ac-b6d6-5f7669587f87",
+      "type": "istar.AndRefinementLink",
+      "source": "sys-task-gdpr",
+      "target": "sys-goal-access"
+    },
+    {
+      "id": "0a8d5bbd-6462-43b7-8cb8-0ee02373decf",
+      "type": "istar.AndRefinementLink",
+      "source": "sys-task-ev",
+      "target": "sys-goal-billing"
+    },
+    {
+      "id": "0773a00e-d1f8-4913-87ef-7d36f5067ec2",
+      "type": "istar.AndRefinementLink",
+      "source": "sys-task-calc",
+      "target": "sys-goal-billing"
+    },
+    {
+      "id": "969db561-54fb-4068-985d-e3ff06b2349c",
+      "type": "istar.AndRefinementLink",
+      "source": "sys-task-receipt",
+      "target": "sys-goal-billing"
+    },
+    {
+      "id": "da5871b9-80ae-4653-b404-6652f030d77f",
+      "type": "istar.NeededByLink",
+      "source": "sys-res-db",
+      "target": "sys-task-gate"
+    },
+    {
+      "id": "64580885-c30b-4db7-8e63-cc6817d70649",
+      "type": "istar.NeededByLink",
+      "source": "sys-res-db",
+      "target": "sys-task-ev"
+    },
+    {
+      "id": "ad4b8bb5-52b8-460b-831c-7c474a7e486a",
+      "type": "istar.NeededByLink",
+      "source": "sys-res-db",
+      "target": "sys-task-calc"
+    },
+    {
+      "id": "0c8e974d-0343-4bf1-8ee8-8bbb82d1a504",
+      "type": "istar.NeededByLink",
+      "source": "sys-res-db",
+      "target": "sys-task-gdpr"
+    },
+    {
+      "id": "e2a7d609-409e-40b5-a1eb-7e08fee0823d",
+      "type": "istar.ContributionLink",
+      "source": "sys-task-anpr",
+      "target": "sys-qual-ml",
+      "label": "help"
+    },
+    {
+      "id": "44f3f822-6472-4a44-ab30-e3c1bd7f9c18",
+      "type": "istar.ContributionLink",
+      "source": "sys-task-gdpr",
+      "target": "sys-qual-offline",
+      "label": "make"
+    },
+    {
+      "id": "f84ccb07-0024-44d6-98b6-1c1ec4814856",
+      "type": "istar.AndRefinementLink",
+      "source": "pay-task",
+      "target": "pay-goal"
+    },
+    {
+      "id": "52050b9a-790f-4a07-b127-e1a52489b376",
+      "type": "istar.ContributionLink",
+      "source": "pay-task",
+      "target": "pay-qual",
+      "label": "make"
+    },
+    {
+      "id": "a1e5e350-8c65-4f24-8197-99b797a91455",
+      "type": "istar.AndRefinementLink",
+      "source": "en-task",
+      "target": "en-goal"
+    },
+    {
+      "id": "36d36b12-0479-406c-aa72-3cff8f4a3226",
+      "type": "istar.ContributionLink",
+      "source": "en-task",
+      "target": "en-qual",
+      "label": "make"
+    },
+    {
+      "id": "8515422d-852d-40f6-b389-204c99f33e18",
+      "type": "istar.ContributionLink",
+      "source": "sys-task-receipt",
+      "target": "a216e38b-13c0-428c-af21-2507b236175f",
+      "label": "help"
+    }
+  ],
+  "display": {
+    "d-goal-main": {
+      "width": 185.609375,
+      "height": 96.34375
+    },
+    "d-task-gate": {
+      "width": 148.609375,
+      "height": 60.34375
+    },
+    "d-task-led": {
+      "width": 170.609375,
+      "height": 76.34375
+    },
+    "d-task-plate": {
+      "width": 161.609375,
+      "height": 87.953125
+    },
+    "d-task-pay": {
+      "width": 181.609375,
+      "height": 86.34375
+    },
+    "d-task-exit": {
+      "width": 146.609375,
+      "height": 78.34375
+    },
+    "d-task-claim": {
+      "width": 149.609375,
+      "height": 74.34375
+    },
+    "d-qual-comfort": {
+      "width": 118.64541625976562,
+      "height": 74.3514404296875
+    },
+    "d-res-money": {
+      "width": 121.609375,
+      "height": 63.34375
+    },
+    "adm-goal-main": {
+      "width": 169.609375,
+      "height": 59.34375
+    },
+    "adm-task-reg": {
+      "width": 127.609375,
+      "height": 94.34375
+    },
+    "adm-task-barrier": {
+      "width": 147.609375,
+      "height": 71.34375
+    },
+    "adm-task-claims": {
+      "width": 143.609375,
+      "height": 78.34375
+    },
+    "adm-qual-service": {
+      "width": 199.6689453125,
+      "height": 87.3527946472168
+    },
+    "adm-res-panel": {
+      "width": 150.609375,
+      "height": 95.34375
+    },
+    "sys-goal-access": {
+      "width": 150.609375,
+      "height": 90.34375
+    },
+    "sys-goal-billing": {
+      "width": 173.609375,
+      "height": 78.34375
+    },
+    "sys-task-anpr": {
+      "width": 179.609375,
+      "height": 101.34375
+    },
+    "sys-task-gate": {
+      "width": 172.609375,
+      "height": 103.34375
+    },
+    "sys-task-iot": {
+      "width": 158.609375,
+      "height": 88.34375
+    },
+    "sys-task-ev": {
+      "width": 162.609375,
+      "height": 76.34375
+    },
+    "sys-task-calc": {
+      "width": 180.609375,
+      "height": 83.34375
+    },
+    "sys-task-receipt": {
+      "width": 170.609375,
+      "height": 90.34375
+    },
+    "sys-task-gdpr": {
+      "width": 174.609375,
+      "height": 84.34375
+    },
+    "sys-res-db": {
+      "width": 178.609375,
+      "height": 81.34375
+    },
+    "sys-qual-ml": {
+      "width": 153.6553955078125,
+      "height": 85.35260009765625
+    },
+    "sys-qual-offline": {
+      "width": 135.64990234375,
+      "height": 93.3533935546875
+    },
+    "a216e38b-13c0-428c-af21-2507b236175f": {
+      "width": 147.6541748046875,
+      "height": 64.8504638671875
+    },
+    "pay-goal": {
+      "width": 133.609375,
+      "height": 75.34375
+    },
+    "pay-task": {
+      "width": 129.609375,
+      "height": 78.34375
+    },
+    "pay-qual": {
+      "width": 117.21026611328125,
+      "height": 75.33306121826172
+    },
+    "en-goal": {
+      "width": 163.609375,
+      "height": 78.34375
+    },
+    "en-task": {
+      "width": 207.609375,
+      "height": 83.34375
+    },
+    "dep-barrier": {
+      "width": 148.609375,
+      "height": 92.34375
+    },
+    "dep-plate": {
+      "width": 140.609375,
+      "height": 63.34375
+    },
+    "dep-amount": {
+      "width": 143.609375,
+      "height": 68.34375
+    },
+    "dep-claim": {
+      "width": 141.609375,
+      "height": 82.34375
+    },
+    "dep-alerts": {
+      "width": 192.609375,
+      "height": 68.34375
+    },
+    "dep-logs": {
+      "width": 165.609375,
+      "height": 82.34375
+    },
+    "dep-pay": {
+      "width": 162.609375,
+      "height": 81.34375
+    },
+    "dep-power": {
+      "width": 141.609375,
+      "height": 70.34375
+    },
+    "b0711256-2a35-4006-8633-9729d5f4569e": {
+      "width": 158.609375,
+      "height": 87.34375
+    },
+    "a6e73b2a-5206-435f-b513-a070b28dc7e0": {
+      "vertices": [
+        {
+          "x": 884,
+          "y": 577
+        }
+      ]
+    },
+    "0a8d5bbd-6462-43b7-8cb8-0ee02373decf": {
+      "vertices": [
+        {
+          "x": 1902.3,
+          "y": 1403
+        }
+      ]
+    }
+  },
+  "tool": "pistar.2.1.0",
+  "istar": "2.0",
+  "saveDate": "Tue, 01 Dec 2026 20:57:14 GMT",
+  "diagram": {
+    "width": 3013,
+    "height": 1510,
+    "customProperties": {
+      "Description": ""
+    }
+  }
+}

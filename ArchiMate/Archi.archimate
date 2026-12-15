@@ -1,0 +1,1067 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="ParkFlow" id="id-7ef163e02aa24efe8a1e5ae4d8b0db92" version="5.0.0">
+  <folder name="Strategy" id="id-2b725af0208a4dd1bdbefff6cb6a30b2" type="strategy"/>
+  <folder name="Business" id="id-d5c1db4b59994158ad192960405bf0a3" type="business">
+    <element xsi:type="archimate:BusinessProcess" name="Proces obsługi wjazdu na parking" id="id-9198b550faf242928a2165152889d4af"/>
+    <element xsi:type="archimate:BusinessActor" name="Pracownik" id="id-8683f2ed35a548fd95773b9959d5241c">
+      <documentation>Członek obsługi obiektu odpowiedzialny za nadzór nad infrastrukturą, obsługę incydentów oraz interwencje</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessActor" name="Osoba fizyczna" id="id-fc570db1c5b64c89a8b8f7d4bcf340ff">
+      <documentation>Człowiek odwiedzający obiekt i korzystający z jego usług.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name=" Kierowca" id="id-5dd4679bd9da466cb83a340a6688187b">
+      <documentation>Użytkownik końcowy korzystający z infrastruktury obiektu. Opłaca czas postoju oraz wykorzystaną energię elektryczną pobraną w stacjach ładowania.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Rejestracja wjazdu i otwarcie szlabanu" id="id-3e670d3dedb14a02af21b5174ecc640a">
+      <documentation>Szlaban jest otwierany automatycznie lub przez pracowników obiektu w przypadku ich interwencji. Numer rejestracyjna, zdjęcie tablicy oraz czas wjazdu jest zapisywany w lokalnej bazie danych.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Administrator / Obsługa obiektu" id="id-c173d6dddbae480cb95a5c25b398ec07">
+      <documentation>Pracownicy zarządzający sytuacjami związanymi z klientami (kierowcami). Do głównych zadań należy reagowanie na alerty (np. błędy odczytu tablic przy szlabanach) oraz zarządzanie sytuacjami krytycznymi. Obsługa obiektu posiada uprawnienia systemowe do ręcznego lub zdalnego sterowania szlabanami oraz dokonywania korekt danych.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Dostęp do terenu parkingowego" id="id-5b19cc359dbd4a1989d17109bd4c3b39"/>
+    <element xsi:type="archimate:BusinessProcess" name="Weryfikacja w lokalnej bazie danych" id="id-fc6000f31626491bb5edb2735f89e913">
+      <documentation>Odczytany numer rejestracyjny jest sprawdzany w lokalnej bazie danych czy nie istnieje już aktywna sesja dla takiego numeru rejestracyjnego.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Proces ładowania pojazdów EV" id="id-07ab74f37b60440294417695efca180e"/>
+    <element xsi:type="archimate:BusinessProcess" name="Wprowadzenie numeru rejestracyjnego pojazdu" id="id-a4e38ae01ea242d2b59b422f26817d55">
+      <documentation>Ręczne podanie numeru przez kierowcę na stacji ładowania w celu autoryzacji.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Weryfikacja w lokalnej bazie danych" id="id-8bd755b8b1214dd4a4456b96cf6d05a0">
+      <documentation>Sprawdzenie przez system czy wpisany numer posiada aktywną sesję wjazdową na parkingu.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Realizacja ładowania" id="id-5fc5f2558ef04b859d30a8571df17c9e">
+      <documentation>Proces rozpoczynający się po pomyślnej autoryzacji, polegający na dostarczaniu energii i monitorowaniu zużycia przez protokół OCPP.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessService" name="Ładowanie samochodu elektrycznego" id="id-5d00aae83e6a461c97c2e88390f6fdf5"/>
+    <element xsi:type="archimate:BusinessProcess" name="Proces realizacji opłat za usługi" id="id-728272b0b136495f9ac70328299f47a3"/>
+    <element xsi:type="archimate:BusinessProcess" name="Wprowadzenie numeru rejestracyjnego do kasy parkingowej lub aplikacji" id="id-7cf89a0421794c39944fc746af855b85"/>
+    <element xsi:type="archimate:BusinessRole" name="Operator płatnosci" id="id-402dae21c40e4ce3a270955479c81b83">
+      <documentation>Zewnętrzna firma odpowiadająca za bezpieczne przetwarzanie, autoryzację i rozliczanie transakcji bezgotówkowych realizowanych w ramach obiektu.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Dokonanie opłaty za postój i ładowanie" id="id-548a0e08666c4962bb619392d2536484"/>
+    <element xsi:type="archimate:BusinessProcess" name="Przetworzenie transakcji płatniczej" id="id-9668420f1f60455cab7d6b6a7bd83ca3"/>
+    <element xsi:type="archimate:BusinessProcess" name="Wystawienie potwierdzenia płatności" id="id-0c1399e660d7462c9c17ac342194b348"/>
+    <element xsi:type="archimate:BusinessProcess" name="Aktualizacja statusu na Opłacony" id="id-e34b5d90c9df4070ad5c4dbbec9ac8e7"/>
+    <element xsi:type="archimate:BusinessProcess" name="Proces obsługi wyjazdu z parkingu" id="id-fb67d764992344afb13ab4ac77ff46fb"/>
+    <element xsi:type="archimate:BusinessProcess" name="Odczyt tablicy rejestracyjnej" id="id-c3e6cc2f778349eaa5ec0ab207bf7686">
+      <documentation>Odczyt tablicy rejestracyjnej przez kamerę ANPR</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Odmowa wyjazdu" id="id-9f895b44a6d54c65b72add8919351c6c"/>
+    <element xsi:type="archimate:BusinessProcess" name="Otwarcie szlabanu wyjazdowego" id="id-5603b48663fc460f8825cee5196ff5ae"/>
+    <element xsi:type="archimate:BusinessProcess" name="Weryfikacja statusu opłaty i czasu buforowego" id="id-b4c58b0628554cc399cabeea7e5be97a"/>
+    <element xsi:type="archimate:BusinessService" name="Opuszczenie terenu parkingu" id="id-3b60c6ad0a204c109a83e880c4d0bdab"/>
+    <element xsi:type="archimate:BusinessProcess" name="Proces obsługi reklamacji i incydentów" id="id-c413e4b2c99c4f138e61a0d7fe5fa20e"/>
+    <element xsi:type="archimate:BusinessProcess" name="Rejestracja zgłoszenia" id="id-89df7a3bccbd4cccb5d1bfc55011fbac"/>
+    <element xsi:type="archimate:BusinessProcess" name="Rozstrzygnięcie zgłoszenia" id="id-17a81602a17344fbac547ed195d468a6"/>
+    <element xsi:type="archimate:BusinessService" name="Zgłaszanie reklamacji" id="id-2cd7b4d430004007a0afc14d0a344c23"/>
+    <element xsi:type="archimate:BusinessProcess" name="Weryfikacja i rozpatrzenie zgłoszenia" id="id-9067485c57fb4ece99f66e4a0f08d9a6"/>
+    <element xsi:type="archimate:BusinessEvent" name="Podjazd samochodu pod szlaban wjazdowy" id="id-c34ec4a13bb844b39d534ba8d5210f18">
+      <documentation>Zdarzenie rozpoczynające proces wjazdu, wyzwalane przez pojazd znajdujący się w strefie wjazdowej.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="Sesja wjazdowa" id="id-cf8acbac766c438a82862c34cc280527">
+      <documentation>Zapis w lokalnej infrastrukturze potwierdzający wjazd pojazdu. Wykorzystywany do weryfikacji uprawnień do ładowania.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessEvent" name="Zajęcie miejsca parkingowego" id="id-1775e854f915457284217964e0de0e48">
+      <documentation>Inicjuje proces ładowania. Wynika z podjechania pojazdu pod stanowisko ładowania EV przy miejscu parkingowym.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Odmowa realizacji ładowania" id="id-de2f9f07b365423ca9a4f12fe4091f05">
+      <documentation>Proces uruchamiany w przypadku braku aktywnej sesji parkingowej dla podanego numeru</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="Dane sesji ładowania" id="id-7c2b471e0b024a6dabc8c4ac54fec39d">
+      <documentation>Zapisane informacje o zużytej energii (w kWh) doliczane do kosztów postoju powiązanych z daną tablicą rejestracyjną.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Dostawca Energii" id="id-67796daa936e469f94714221006291c6">
+      <documentation>Zewnętrzna firma dostarczająca energię elektryczną do stacji ładowania samochodów elektrycznych. Otrzymuje zapłatę za zużytą energię (w kWh).&#xD;
+</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="e-paragon" id="id-cc8873c9d62f40aa92011d4fd8906832"/>
+    <element xsi:type="archimate:BusinessEvent" name="Uruchomienie czasu buforowego na wyjazd" id="id-a4eb50eac2e44b59a92de53a205e10d6"/>
+    <element xsi:type="archimate:BusinessEvent" name="Podjazd samochodu pod szlaban wyjazdowy" id="id-3f70ad1e256c46bc820fc7aca3048eb0"/>
+    <element xsi:type="archimate:BusinessProcess" name="Zmiana statusu na Nieopłacony" id="id-eb1671e02ea844eeb113f28188543adf"/>
+    <element xsi:type="archimate:BusinessEvent" name="Zgłoszenie problemu lub reklamacji" id="id-d7b79090cf454ef99ae74525788c14a0"/>
+    <element xsi:type="archimate:BusinessActor" name="Zewnętrzna firma" id="id-b414ebeb343445be85284513873669e1">
+      <documentation>Firma dostarczająca usługi i zasoby, z którymi integruje się system.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessObject" name="Logi systemowe" id="id-75ed554df6ae4bc6995e87f392c0fd75"/>
+    <element xsi:type="archimate:BusinessObject" name="Nagrania z kamer" id="id-94058ff2a3a64e8d98e1fbe3b2816172"/>
+    <element xsi:type="archimate:BusinessProcess" name="Odmowa wjazdu (Nieczytelna tablica)" id="id-8c82210a3c434d65a595c651ac78219e"/>
+    <element xsi:type="archimate:BusinessProcess" name="Ręczna weryfikacja wjazdu" id="id-b04d99e596114c4ab1df4a7cdad72515"/>
+    <element xsi:type="archimate:BusinessProcess" name="Nawigacja na wolne miejsca" id="id-8b2bbbcbec09448fa0cdd9e0fbeb591d"/>
+    <element xsi:type="archimate:BusinessEvent" name="Wjazd na teren parkingu" id="id-7cc07b37cd124910bb9b4e662a82faa7"/>
+    <element xsi:type="archimate:BusinessProcess" name="Zajęcie miejsca" id="id-1bc65b7de22b4b8da300fde940248285"/>
+    <element xsi:type="archimate:BusinessProcess" name="Przejazd do strefy według tablic" id="id-eb5c78b767df496ea4e2384651708dbf"/>
+    <element xsi:type="archimate:BusinessProcess" name="Znalezienie zielonego wskaźnika" id="id-c8080b425d914506a481552a43e719ee"/>
+    <element xsi:type="archimate:BusinessObject" name="Awaryjny kod QR" id="id-0b961f1e485b4ef0af31d24533fc3558">
+      <documentation>Kryptograficznie podpisany token wygenerowany po opłaceniu postoju, zawierający numer rejestracyjny i 15-minutowy termin ważności na potrzeby awaryjnego wyjazdu offline</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessProcess" name="Weryfikacja awaryjnego kodu QR" id="id-b8217fbd95e04be09e4ca5286de4e54d"/>
+    <element xsi:type="archimate:BusinessProcess" name="Odmowa wyjazdu " id="id-f8b9b5d7593641e7bc678347dfb9d4e5"/>
+  </folder>
+  <folder name="Application" id="id-030c239ad79d4225992216818b7fe29a" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="Oprogramowanie kasy automatycznej" id="id-c31ad6f8a6624f21acecd6ed1af44b55"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Aplikacja mobilna" id="id-5b068ed6540b4107877881149dd44bef"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Aplikacja internetowa" id="id-d1b701c7764f4a4087a0bbcfa6261d00"/>
+    <element xsi:type="archimate:ApplicationComponent" name="System chmurowy" id="id-4d4188127133414492fe13b025abeee0"/>
+    <element xsi:type="archimate:ApplicationInterface" name="Klient OCPP" id="id-80288efd49864d9ba99de0a098dc2fe5"/>
+    <element xsi:type="archimate:ApplicationInterface" name="API MQTT" id="id-bca8f7141976450ebc435707b65745d6"/>
+    <element xsi:type="archimate:ApplicationService" name="Usługa realizacji opłat" id="id-bd61e35470ca46f4a2bebe7ecbd13ed8"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Oprogramowanie stacji ładowania EV" id="id-451907045d4445278832c0e0f5631340"/>
+    <element xsi:type="archimate:ApplicationService" name="Usługa ładowania pojazdów EV" id="id-cffdfaa895004df8890982dd50d5e81e"/>
+    <element xsi:type="archimate:ApplicationService" name="Usługa zarządzania wjazdem" id="id-96253765180648729df9a14d585fc02f"/>
+    <element xsi:type="archimate:ApplicationService" name="Usługa zarządzania wyjazdem" id="id-8638eb513bd44a578dbe3e6ab663e76e"/>
+    <element xsi:type="archimate:ApplicationService" name="Usługa obsługi reklamacji i incydentów" id="id-e623d5d8e90445d68b83581396e4ddb3"/>
+    <element xsi:type="archimate:ApplicationComponent" name="System operatora płatności" id="id-eb3970d2e6b4416898e9287fc2c3036a"/>
+    <element xsi:type="archimate:ApplicationService" name="Usługa monitorowania zajętości miejsc" id="id-0487c24416cb4889aede67833ff332b7"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Oprogramowanie serwera lokalnego" id="id-b28f314f275b4be699201f8bf3708f3c"/>
+    <element xsi:type="archimate:ApplicationInterface" name="API Bramki Płatniczej" id="id-b34d2cf9f2d74ba28ce9029623c67154"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Zarządzanie sesją postoju" id="id-8f5167c3413e4998907c3b4022b1fdeb"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Zarządzanie infrastrukturą IoT" id="id-4236c63451b4454dba539cf79930e03b"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Zarządzanie ładowaniem EV" id="id-ac5891b9f8134cad90a57cf7bc700920"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Wyświetlanie regulaminu i cennika" id="id-cf7339e22f0e436bb7289383f0146051"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Wyszukiwanie sesji parkingowej" id="id-f16d615498aa40e9a0f6a734f5e44389"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Wystawianie e-paragonu" id="id-8da14d9741a94b47b282232034fbb443"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Rozpatrywanie reklamacji i incydentów" id="id-1ee3bbe916974cdb86fadf58a9ea3394"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Zdalne sterowanie szlabanami" id="id-51334408c02c4e8ea263d521547c6611"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Przeglądanie historii" id="id-0e3fb107c277443c8e5d7238297db351"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Realizacja ładowania" id="id-be454dab5d1e4331bee2297050eec5f5"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Przetwarzanie płatności" id="id-dc902c1d2c1d4b58b3c317ac9484b532"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Asynchroniczne odbieranie zdarzeń" id="id-54d6630f4de9442b811d77d60f862867"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Zarządzanie historią zdarzeń" id="id-8898f0420632427e8f42afdb91454ae3"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Rozpoznawanie numeru rejestracyjnego (Model ML)" id="id-698f5050cbad41329fae1cbf52334235"/>
+    <element xsi:type="archimate:ApplicationInterface" name="API Kamer ANPR" id="id-482dae565ae64d0988f7b397e0647e1a"/>
+    <element xsi:type="archimate:ApplicationInterface" name="API OCPP" id="id-97cd33dee3eb4efbac54f561418c619b"/>
+    <element xsi:type="archimate:ApplicationInterface" name="API" id="id-9d8ce8ad99864fc9ada97ae16085da38"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Usuwanie danych po 30 dniach" id="id-dbe02590437642a786d6f30ae3efd243"/>
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-67e747f286294bc386ee8b2e14381134" type="technology">
+    <element xsi:type="archimate:Device" name="Kamery ANPR" id="id-9756e64a150742eea3d41998236d107b"/>
+    <element xsi:type="archimate:Device" name="Stacje ładowania EV" id="id-88aaa0c4e9534bf7be787447dc9ad2c8"/>
+    <element xsi:type="archimate:Device" name="Automatyczna kasa parkingowa" id="id-e55b47a23cc346968a42aa5ada2e04bb"/>
+    <element xsi:type="archimate:Device" name="Czujniki zajętości miejsc IoT" id="id-c77d87d7319a4e6b8c7d4ef64f6bf748"/>
+    <element xsi:type="archimate:Node" name="Serwer lokalny" id="id-33f50d89bf1c447f8d6302f6e8773c0f"/>
+    <element xsi:type="archimate:Device" name="Tablice informacyjne LED" id="id-55461f98f6ad467bb8e0c6ee286f0d71"/>
+    <element xsi:type="archimate:Device" name="Smartfon kierowcy" id="id-52b3438cc32a41b59e6ea95913f76296"/>
+    <element xsi:type="archimate:Device" name="Komputer pracownika" id="id-bf7ad7c2cb724e498790f1081b291f6b"/>
+    <element xsi:type="archimate:CommunicationNetwork" name="Sieć lokalna parkingu" id="id-c1d4447c41504b2a8b550af82883296f"/>
+    <element xsi:type="archimate:SystemSoftware" name="System operacyjny" id="id-957c90af334148979239e4304ec4e6b2"/>
+    <element xsi:type="archimate:SystemSoftware" name="Broker wiadomości MQTT" id="id-3fdef822c1d144d6b6b38cc407904e63"/>
+    <element xsi:type="archimate:SystemSoftware" name="Baza danych" id="id-b8566058a06445b489a891dd98c3ba12"/>
+    <element xsi:type="archimate:SystemSoftware" name="Środowisko uruchomieniowe ML" id="id-f2ccfd16f4f24c0fbd58db482fc3d839"/>
+    <element xsi:type="archimate:CommunicationNetwork" name="Internet" id="id-5e4007934e8b4146aab25693277df9a0"/>
+    <element xsi:type="archimate:Node" name="Infrastruktura chmurowa" id="id-ca8daf9158134a6d88ad003eb4f9f98d"/>
+    <element xsi:type="archimate:TechnologyService" name="Usługa hostingu chmurowego" id="id-d43e97a53c1046b19890c0a3812fdd69"/>
+    <element xsi:type="archimate:Device" name="Szlaban wjazdowy/wyjazdowy" id="id-6a998bccb1ca4c999611ad1d320d8fd8"/>
+    <element xsi:type="archimate:Device" name="Czytnik kodów QR" id="id-5405443ac4fb412b99f75aae7028ca44"/>
+  </folder>
+  <folder name="Motivation" id="id-98ee4169087f45269da12935be2335d1" type="motivation">
+    <element xsi:type="archimate:Stakeholder" name="Operator Parkingu" id="id-263a7791f6ea42c0b1b5899bcc756ff8" profiles="id-5357ac1fd588440babaaf94facb3454c">
+      <documentation>Osoba odpowiedzialna za ogólny nadzór nad infrastrukturą parkingową w tym zapewnienie ciągłości działania systemu. Głównym jej celem jest zarządzanie obiektem oraz pobieranie zysków z tytułu opłat.</documentation>
+    </element>
+    <element xsi:type="archimate:Stakeholder" name="Kierowca" id="id-43766a6cb7f946deba95e953222ee9ee" profiles="id-d9bf2a167add4f3fb5558e3b4530fffc">
+      <documentation>Użytkownik końcowy korzystający z infrastruktury obiektu. Opłaca czas postoju oraz wykorzystaną energię elektryczną pobraną w stacjach ładowania.</documentation>
+    </element>
+    <element xsi:type="archimate:Stakeholder" name="Administrator / Obsługa obiektu" id="id-f0da56aa15e14b5186f8b8ccce011d19" profiles="id-5357ac1fd588440babaaf94facb3454c">
+      <documentation>Pracownicy zarządzający sytuacjami związanymi z klientami (kierowcami). Do głównych zadań należy reagowanie na alerty (np. błędy odczytu tablic przy szlabanach) oraz zarządzanie sytuacjami krytycznymi. Pracownicy posiadają uprawnienia systemowe do ręcznego lub zdalnego sterowania szlabanami oraz dokonywania korekt danych.</documentation>
+    </element>
+    <element xsi:type="archimate:Stakeholder" name="Dostawca Energii" id="id-6d4e31ac32844369b048764f99b308eb" profiles="id-d9bf2a167add4f3fb5558e3b4530fffc">
+      <documentation>Zewnętrzny interesariusz dostarczający energię elektryczną do stacji ładowania samochodów elektrycznych. Otrzymuje zapłatę za zużytą energię (w kWh).&#xD;
+</documentation>
+    </element>
+    <element xsi:type="archimate:Stakeholder" name="Operator Płatności" id="id-b52fe49947bb4ac5953a975b17e16f8c" profiles="id-d9bf2a167add4f3fb5558e3b4530fffc">
+      <documentation>Zewnętrzny interesariusz odpowiadający za bezpieczne przetwarzanie, autoryzację i rozliczanie transakcji bezgotówkowych realizowanych w ramach obiektu.</documentation>
+    </element>
+    <element xsi:type="archimate:Driver" name="Czynnik napędowy: technologiczny" id="id-ef84637b7d354cfb85b9ab51f34a9578">
+      <documentation>Automatyzacja procesów płatności oraz wjazdu i wyjazdu z wykorzystaniem lokalnych modeli wizyjnych.</documentation>
+    </element>
+    <element xsi:type="archimate:Driver" name="Czynnik napędowy: ekonomiczny" id="id-6c6d90eb102a428994a0e621d36f2633">
+      <documentation>Maksymalizacja zysków operatora parkingu</documentation>
+    </element>
+    <element xsi:type="archimate:Driver" name="Czynnik napędowy: strategiczny" id="id-8aa9790c2c03436eae3146224bf8f1a2">
+      <documentation>Zapewnienie wysokiej dostępności oraz odporności na awarie sieci.</documentation>
+    </element>
+    <element xsi:type="archimate:Goal" name="Pełna automatyzacja obiektu" id="id-2309e21ff97b45608fad4d30f4b68e46">
+      <documentation>Wjazd, ładowanie EV i wyjazd realizowane są w pełni bez udziału pracowników parkingu. System samodzielnie autoryzuje pojazdy, a rozliczanie należności odbywa się w automatycznej kasie parkingowej lub poprzez aplikację mobilną, co maksymalizuje przepustowość i komfort klientów.</documentation>
+    </element>
+    <element xsi:type="archimate:Principle" name="RODO" id="id-da13c1dfffdd492e89a11f6fbe71bd7d">
+      <documentation>Rozwiązanie musi realizować obowiązek informacyjny (jasne zasady przetwarzania danych dostępne przy kasach i w aplikacji) oraz ścisłą politykę retencji danych. </documentation>
+    </element>
+    <element xsi:type="archimate:Principle" name="Standard PCI-DSS" id="id-aa234c0bc7c04878a25659da1631eadd">
+      <documentation>Wymagana zgodność z standardem PCI-DSS, który zapewnia bezpieczeństwo danych kart płatniczych oraz ich posiadaczy.</documentation>
+    </element>
+    <element xsi:type="archimate:Assessment" name="Wysokie koszty utrzymania pracowników" id="id-47b4061b496f4ebfb3d1b3dd09ffc2e1">
+      <documentation>Tradycyjny model zarządzania wymaga stałej obecności pracowników na parkingu, co generuje wysokie koszty zatrudnienia, szczególnie przy dużych parkingach.</documentation>
+    </element>
+    <element xsi:type="archimate:Assessment" name="Brak autonomii klienta" id="id-81844329eb94496d8cebd174a212d9c0">
+      <documentation>Brak nowoczesnych rozwiązań samoobsługowych (np. automatycznego odczytu tablic) zmuszają kierowców do tracenia czasu na tradycyjne procesy parkingowe.</documentation>
+    </element>
+    <element xsi:type="archimate:Assessment" name="Uzależnienie kluczowych procesów od obsługi obiektu" id="id-84a609980de943249d6ac64c427ef6c4">
+      <documentation>Kluczowe procesy jak autoryzacja wjazdu i pobór opłat opierają się na ręcznej pracy pracowników parkingu. Taki model jest słabo skalowalny przy rosnącym natężeniu ruchu na obiekcie, który na przykład cały czas jest rozbudowywany.</documentation>
+    </element>
+    <element xsi:type="archimate:Requirement" name="Wdrożenie systemu ParkFlow" id="id-46eac46e3d724a579460e5651f876ea0">
+      <documentation>Obejmuje wdrożenie urządzeń brzegowych (kamery ALPR, inteligentne szlabany), integrację ze stacjami ładowania EV oraz dostarczenie centralnego systemu zarządzającego. Pozwala to na pełną automatyzację obiektu i eliminację procesów manualnych.</documentation>
+    </element>
+    <element xsi:type="archimate:Assessment" name="Brak płatności bezgotówkowych" id="id-7e54591813614f0898fbca25ecb24f03">
+      <documentation>Brak możliwości opłacenia postoju za pomocą karty płatniczej lub aplikacji mobilnej zmusza kierowców do posiadania przy sobie gotówki.</documentation>
+    </element>
+    <element xsi:type="archimate:Assessment" name="Brak ładowarek EV" id="id-79b891e1b49e4b8fabae90f615102038">
+      <documentation>Brak ładowarek EV uniemożliwia kompleksową obsługę nowoczesnych pojazdów i rozliczanie ich w ramach jednego procesu parkingowego.</documentation>
+    </element>
+    <element xsi:type="archimate:Goal" name="Zintegrowane ładowanie EV" id="id-6934cb95e60044c9800b2b890b0d9de4">
+      <documentation>Udostępnienie na terenie obiektu stanowisk do ładowania aut elektrycznych pozwala kierowcom na realizację dwóch usług (parkowanie i ładowanie) w ramach jednego procesu.</documentation>
+    </element>
+    <element xsi:type="archimate:Goal" name="Wprowadzenie płatności bezgotówkowych" id="id-e2292bcceb5f40b09060f892b60d8039">
+      <documentation>Umożliwienie płatności elektronicznych w celu zautomatyzowanego rozliczania należności za czas postoju oraz pobraną energię.</documentation>
+    </element>
+    <element xsi:type="archimate:Principle" name="Prawa konsumenta" id="id-a2bdb82ce5e0449abb3acfe841c8b7f7">
+      <documentation>System musi zapewniać transparentność usług poprzez fizyczny (przy kasach) oraz cyfrowy (w aplikacji) dostęp do pełnego regulaminu obiektu i cennika. Architektura wspiera przejrzystą politykę reklamacyjną, gwarantując kierowcom możliwość zgłaszania roszczeń transakcyjnych w terminie do 14 dni od zdarzenia.</documentation>
+    </element>
+    <element xsi:type="archimate:Principle" name="Przepisy fiskalne" id="id-4ae009cf6c4f4cbbb4e324edee817fd5">
+      <documentation>Architektura rozwiązania musi gwarantować zgodność z krajowymi przepisami fiskalnymi, umożliwiając zautomatyzowane ewidencjonowanie sprzedaży poprzez wystawianie e-paragonów.</documentation>
+    </element>
+    <element xsi:type="archimate:Principle" name="Autonomia brzegowa" id="id-b39c69edd55e474f87735ace13fe5a04">
+      <documentation>System musi zapewniać ciągłość kluczowych operacji (np. odczyt tablic, sterowanie szlabanami, wpuszczanie abonentów) nawet w przypadku utraty połączenia z siecią zewnętrzną. Dane o wjazdach i wyjazdach muszą być buforowane lokalnie i synchronizowane z chmurą po przywróceniu łączności.</documentation>
+    </element>
+    <element xsi:type="archimate:Goal" name="Zgodność prawna rozwiązania" id="id-05e367303b9e4de0a24cc1050574f5bf">
+      <documentation>Zapewnienie działania systemu w pełnej zgodności z obowiązującymi przepisami prawa.</documentation>
+    </element>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-839b052276ae4744b5e687ea7ac06067" type="implementation_migration"/>
+  <folder name="Other" id="id-21bcbb631c784f6882edc32732c608e7" type="other">
+    <element xsi:type="archimate:Junction" name="Junction" id="id-9d1efe1a86be4b15a1d813b8167ba6a0"/>
+  </folder>
+  <folder name="Relations" id="id-548d0e993dd04c738810b3c0c089c459" type="relations">
+    <element xsi:type="archimate:AssociationRelationship" id="id-a681fa4689a244f99b9ead0509033a18" source="id-9d1efe1a86be4b15a1d813b8167ba6a0" target="id-8aa9790c2c03436eae3146224bf8f1a2"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-284f281887a740bbb36773d9577e89e7" source="id-9d1efe1a86be4b15a1d813b8167ba6a0" target="id-6c6d90eb102a428994a0e621d36f2633"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-fc061cb19df2410c97f3cb2b682cf76e" source="id-9d1efe1a86be4b15a1d813b8167ba6a0" target="id-ef84637b7d354cfb85b9ab51f34a9578"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-42d4a3405053442c9e045c20df8a70f3" source="id-9d1efe1a86be4b15a1d813b8167ba6a0" target="id-263a7791f6ea42c0b1b5899bcc756ff8"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-a52d9af0c3da468bb99023a1f84063f6" source="id-43766a6cb7f946deba95e953222ee9ee" target="id-81844329eb94496d8cebd174a212d9c0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-1f9367aa67a6484b93f549c3f0550609" source="id-263a7791f6ea42c0b1b5899bcc756ff8" target="id-47b4061b496f4ebfb3d1b3dd09ffc2e1"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-260b081e092640189c09ce14c2963326" source="id-43766a6cb7f946deba95e953222ee9ee" target="id-7e54591813614f0898fbca25ecb24f03"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-70f8f1f3b65b42d38a2b854f45de5247" source="id-43766a6cb7f946deba95e953222ee9ee" target="id-79b891e1b49e4b8fabae90f615102038"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-93a008ad836e4a5b9f7dd4fb19b9020c" source="id-79b891e1b49e4b8fabae90f615102038" target="id-6934cb95e60044c9800b2b890b0d9de4"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-845674792d024bae8b749288f1693504" source="id-7e54591813614f0898fbca25ecb24f03" target="id-e2292bcceb5f40b09060f892b60d8039"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-d1e8364165b44ac09680b3e00bed39ab" source="id-84a609980de943249d6ac64c427ef6c4" target="id-2309e21ff97b45608fad4d30f4b68e46"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-e72dda8e41bb42749aea83d2b049b65b" source="id-47b4061b496f4ebfb3d1b3dd09ffc2e1" target="id-2309e21ff97b45608fad4d30f4b68e46"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-57d76aaad2f04d21bc33061a331df89e" source="id-81844329eb94496d8cebd174a212d9c0" target="id-2309e21ff97b45608fad4d30f4b68e46"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-b20d5c0cd23d43eca55afc9bdf41bdca" source="id-46eac46e3d724a579460e5651f876ea0" target="id-2309e21ff97b45608fad4d30f4b68e46"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-df6185e443284c52b3f8be6670029529" source="id-46eac46e3d724a579460e5651f876ea0" target="id-e2292bcceb5f40b09060f892b60d8039"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-c918ea64ed724632968019dc2b4e2ba3" source="id-46eac46e3d724a579460e5651f876ea0" target="id-6934cb95e60044c9800b2b890b0d9de4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-e1fdf808a2c543c9b657f785f84c86a7" source="id-aa234c0bc7c04878a25659da1631eadd" target="id-e2292bcceb5f40b09060f892b60d8039"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-deb37006a4a14a0281f61ccd0058ec5e" source="id-f0da56aa15e14b5186f8b8ccce011d19" target="id-84a609980de943249d6ac64c427ef6c4"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-8fcd88ad4b984407906d7c392319091a" source="id-46eac46e3d724a579460e5651f876ea0" target="id-05e367303b9e4de0a24cc1050574f5bf"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-716c54ab267941948986338cd499c559" source="id-a2bdb82ce5e0449abb3acfe841c8b7f7" target="id-05e367303b9e4de0a24cc1050574f5bf"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-8d69f45f249042cc9a61528de88d98c9" source="id-da13c1dfffdd492e89a11f6fbe71bd7d" target="id-05e367303b9e4de0a24cc1050574f5bf"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-d41802071bec4b88a648e42a0112f138" source="id-4ae009cf6c4f4cbbb4e324edee817fd5" target="id-05e367303b9e4de0a24cc1050574f5bf"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-57aec9d4d9394e1e914e468816a27c91" source="id-b39c69edd55e474f87735ace13fe5a04" target="id-2309e21ff97b45608fad4d30f4b68e46"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-802f91d71f6a46bea4bec7a41a32a3a8" source="id-b52fe49947bb4ac5953a975b17e16f8c" target="id-7e54591813614f0898fbca25ecb24f03"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-391524663d8f4a54b6b197c7e1efa1c9" source="id-6d4e31ac32844369b048764f99b308eb" target="id-79b891e1b49e4b8fabae90f615102038"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-0f8aeb18d7034f94886403e5e9c45ff4" source="id-fc570db1c5b64c89a8b8f7d4bcf340ff" target="id-5dd4679bd9da466cb83a340a6688187b"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-3a2e3c1a1626448c9c9c66f2ee4ff812" source="id-9198b550faf242928a2165152889d4af" target="id-3e670d3dedb14a02af21b5174ecc640a"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-930c2cac4fa64e6580c72d28bc3a2af3" source="id-8683f2ed35a548fd95773b9959d5241c" target="id-c173d6dddbae480cb95a5c25b398ec07"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-11de58952d9c4cc7a20dcddff95766b0" source="id-9198b550faf242928a2165152889d4af" target="id-fc6000f31626491bb5edb2735f89e913"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-3b5c2aa7b34e40c39af200abdaa28fb5" source="id-9198b550faf242928a2165152889d4af" target="id-5b19cc359dbd4a1989d17109bd4c3b39"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-65bdea1af9084950a6aca3eb6cce91b8" source="id-5b19cc359dbd4a1989d17109bd4c3b39" target="id-5dd4679bd9da466cb83a340a6688187b"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-bce9bb75890b4a8ebbf12c2b7a233fec" source="id-07ab74f37b60440294417695efca180e" target="id-a4e38ae01ea242d2b59b422f26817d55"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-31e920ca79bc4044a8da855a2a249796" source="id-07ab74f37b60440294417695efca180e" target="id-8bd755b8b1214dd4a4456b96cf6d05a0"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-12466ee065b848d8a4fbfe59dead1eae" source="id-07ab74f37b60440294417695efca180e" target="id-5fc5f2558ef04b859d30a8571df17c9e"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-3651dc28d4264a7b854fdde31a2d9f76" source="id-a4e38ae01ea242d2b59b422f26817d55" target="id-8bd755b8b1214dd4a4456b96cf6d05a0"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Aktywna sesja]" id="id-a3ab6ba90ae246e5bacc9a5030955c0a" source="id-8bd755b8b1214dd4a4456b96cf6d05a0" target="id-5fc5f2558ef04b859d30a8571df17c9e"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-5d7038c607d14098956ee93dc9d4dfd1" source="id-07ab74f37b60440294417695efca180e" target="id-5d00aae83e6a461c97c2e88390f6fdf5"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-6043e5d57db14277a3b4e8f7b27f2200" source="id-728272b0b136495f9ac70328299f47a3" target="id-7cf89a0421794c39944fc746af855b85"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-874990c6da714d3eb84642ae8d2deb1e" source="id-728272b0b136495f9ac70328299f47a3" target="id-548a0e08666c4962bb619392d2536484"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-ae00a84b680746bb87c85f3138e8a2d9" source="id-7cf89a0421794c39944fc746af855b85" target="id-548a0e08666c4962bb619392d2536484"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-b2e9635f88fd432e9e10f572d8715e55" source="id-728272b0b136495f9ac70328299f47a3" target="id-9668420f1f60455cab7d6b6a7bd83ca3"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-9a387a57e5104deaa66db4cfca401025" source="id-728272b0b136495f9ac70328299f47a3" target="id-0c1399e660d7462c9c17ac342194b348"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-14d04123592e4597bd13091da4fb29e8" source="id-728272b0b136495f9ac70328299f47a3" target="id-e34b5d90c9df4070ad5c4dbbec9ac8e7"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-f14e89f3e0264879afa5fcad34a64640" source="id-548a0e08666c4962bb619392d2536484" target="id-9668420f1f60455cab7d6b6a7bd83ca3"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-3ed65e8bf3d1433dae43ab8f867dcde9" source="id-9668420f1f60455cab7d6b6a7bd83ca3" target="id-0c1399e660d7462c9c17ac342194b348"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-b43c0932665d45a8996da24734445f85" source="id-0c1399e660d7462c9c17ac342194b348" target="id-e34b5d90c9df4070ad5c4dbbec9ac8e7"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-11682ab45dcc40a5b23bde4ab2510d20" source="id-c3e6cc2f778349eaa5ec0ab207bf7686" target="id-b4c58b0628554cc399cabeea7e5be97a"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-f5c75907850c4049a2d9f6633b2201f1" source="id-fb67d764992344afb13ab4ac77ff46fb" target="id-c3e6cc2f778349eaa5ec0ab207bf7686"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-01ee3100ccc04073a439ab3a35296be0" source="id-fb67d764992344afb13ab4ac77ff46fb" target="id-9f895b44a6d54c65b72add8919351c6c"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-14fcda2728b04875a05e1680ab3fa53c" source="id-fb67d764992344afb13ab4ac77ff46fb" target="id-5603b48663fc460f8825cee5196ff5ae"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-1998e4fd241d47e3b764ffa69b68ea73" source="id-fb67d764992344afb13ab4ac77ff46fb" target="id-b4c58b0628554cc399cabeea7e5be97a"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-0b81884bf344458f852f59716f0a9ecd" source="id-fb67d764992344afb13ab4ac77ff46fb" target="id-3b60c6ad0a204c109a83e880c4d0bdab"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-e072778d47ce474a920a8c7b6a569eed" source="id-c413e4b2c99c4f138e61a0d7fe5fa20e" target="id-89df7a3bccbd4cccb5d1bfc55011fbac"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-a898eb089cb1441b9bd03fce4c94bc97" source="id-c413e4b2c99c4f138e61a0d7fe5fa20e" target="id-17a81602a17344fbac547ed195d468a6"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-47d31960222a492fa03f91e21dcffb4e" source="id-89df7a3bccbd4cccb5d1bfc55011fbac" target="id-9067485c57fb4ece99f66e4a0f08d9a6"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-663a3fb58f1f47508983c9174e0e8993" source="id-c413e4b2c99c4f138e61a0d7fe5fa20e" target="id-2cd7b4d430004007a0afc14d0a344c23"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-b86e25fde08f40a0a6dd10453f36f8c2" source="id-c413e4b2c99c4f138e61a0d7fe5fa20e" target="id-9067485c57fb4ece99f66e4a0f08d9a6"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-c38c822b601549248990dc1b497e280e" source="id-fc6000f31626491bb5edb2735f89e913" target="id-9198b550faf242928a2165152889d4af"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Pewność >= 85% i brak duplikatu]" id="id-4b4d82a8cc7f4da69a0031f14a87ab9d" source="id-fc6000f31626491bb5edb2735f89e913" target="id-3e670d3dedb14a02af21b5174ecc640a"/>
+    <element xsi:type="archimate:AccessRelationship" name="[Tworzy sesję]" id="id-2d2c27310a7340ffb9476e02864338ef" source="id-3e670d3dedb14a02af21b5174ecc640a" target="id-cf8acbac766c438a82862c34cc280527"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-6141a089519c4f688344137b44406d99" source="id-1775e854f915457284217964e0de0e48" target="id-a4e38ae01ea242d2b59b422f26817d55"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Brak aktywnej sesji]" id="id-3f0acd2181544804b5a523170e03be00" source="id-8bd755b8b1214dd4a4456b96cf6d05a0" target="id-de2f9f07b365423ca9a4f12fe4091f05"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-517d59a16f1740faa2e852ede5c82821" source="id-5fc5f2558ef04b859d30a8571df17c9e" target="id-7c2b471e0b024a6dabc8c4ac54fec39d"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-74fdb0f8872a4031bc3b0b8603f40fbc" source="id-0c1399e660d7462c9c17ac342194b348" target="id-cc8873c9d62f40aa92011d4fd8906832"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-f2e0557a3175448b92308fe7732d15af" source="id-e34b5d90c9df4070ad5c4dbbec9ac8e7" target="id-a4eb50eac2e44b59a92de53a205e10d6"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-fc0e6200aea64b9f9ab5eb54c38bf0cc" source="id-3f70ad1e256c46bc820fc7aca3048eb0" target="id-c3e6cc2f778349eaa5ec0ab207bf7686"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[czas &lt;= 15 min i status Opłacony]" id="id-1ad24d864cca489aa9d4a25b102576d2" source="id-b4c58b0628554cc399cabeea7e5be97a" target="id-5603b48663fc460f8825cee5196ff5ae"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Pewność &lt; 85%]" id="id-8b95a6a0aa4740d6b782fc117628cd5d" source="id-c3e6cc2f778349eaa5ec0ab207bf7686" target="id-9f895b44a6d54c65b72add8919351c6c"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[czas > 15 min]" id="id-a28221bcf4f94c74960b8b68b4577ac5" source="id-b4c58b0628554cc399cabeea7e5be97a" target="id-eb1671e02ea844eeb113f28188543adf"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-63d31f8f6a414168ab4bf95797f87924" source="id-9067485c57fb4ece99f66e4a0f08d9a6" target="id-17a81602a17344fbac547ed195d468a6"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-ec547dd61f6c4066af913d58d11eff8f" source="id-d7b79090cf454ef99ae74525788c14a0" target="id-89df7a3bccbd4cccb5d1bfc55011fbac"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-b3c6f02f931f449ebef9465ce2e8eb62" source="id-b414ebeb343445be85284513873669e1" target="id-67796daa936e469f94714221006291c6"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-d1deecaefe93492ab223a96d1fb31cfa" source="id-5dd4679bd9da466cb83a340a6688187b" target="id-a4e38ae01ea242d2b59b422f26817d55"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-ea3c7bbb4bbc434187a5e2eaf5380f7d" source="id-5dd4679bd9da466cb83a340a6688187b" target="id-7cf89a0421794c39944fc746af855b85"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-29086369e7bb40c7b529db031809d953" source="id-5dd4679bd9da466cb83a340a6688187b" target="id-548a0e08666c4962bb619392d2536484"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-aac7bc2653e84123aec22d047237ac00" source="id-5d00aae83e6a461c97c2e88390f6fdf5" target="id-5dd4679bd9da466cb83a340a6688187b"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-0bdc61311ab74ec7b1cdf4b7a709505c" source="id-2cd7b4d430004007a0afc14d0a344c23" target="id-5dd4679bd9da466cb83a340a6688187b"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-4d6158cd4e4f4e4e9024f6c060e8039a" source="id-3b60c6ad0a204c109a83e880c4d0bdab" target="id-5dd4679bd9da466cb83a340a6688187b"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-6f1d83c2f3dc4e55b9f37a129dfaa6fb" source="id-8bd755b8b1214dd4a4456b96cf6d05a0" target="id-cf8acbac766c438a82862c34cc280527" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-43c091784c4e44539fdf5b752468dbad" source="id-548a0e08666c4962bb619392d2536484" target="id-cf8acbac766c438a82862c34cc280527" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-c1664b14acd64eaa933d5e027e92d80c" source="id-548a0e08666c4962bb619392d2536484" target="id-7c2b471e0b024a6dabc8c4ac54fec39d" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-ce654b1157fd48fbb402530368c50fa8" source="id-9067485c57fb4ece99f66e4a0f08d9a6" target="id-7c2b471e0b024a6dabc8c4ac54fec39d" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-1ccfe8dc2bb44d2281c5cf02ca950a59" source="id-9067485c57fb4ece99f66e4a0f08d9a6" target="id-cf8acbac766c438a82862c34cc280527" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-ae26c8eb144d4180a4670cad3ee9c08b" source="id-9067485c57fb4ece99f66e4a0f08d9a6" target="id-94058ff2a3a64e8d98e1fbe3b2816172" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-280a9aa0fa364b7baab90d3eccdd3c7b" source="id-9067485c57fb4ece99f66e4a0f08d9a6" target="id-75ed554df6ae4bc6995e87f392c0fd75" accessType="1"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-839af7f0361b4b8089691bc670b7edeb" source="id-c34ec4a13bb844b39d534ba8d5210f18" target="id-c3e6cc2f778349eaa5ec0ab207bf7686"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-2d2610b9cdda4f4aaa63c059e26b4b22" source="id-c3e6cc2f778349eaa5ec0ab207bf7686" target="id-fc6000f31626491bb5edb2735f89e913"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Pewność &lt; 85%]" id="id-67a2d7f3d9ba49ddbaa59bb51bbf8fdc" source="id-c3e6cc2f778349eaa5ec0ab207bf7686" target="id-8c82210a3c434d65a595c651ac78219e"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Duplikat]" id="id-0c3346d8abcf472e931e5da4b9f76ac2" source="id-fc6000f31626491bb5edb2735f89e913" target="id-b04d99e596114c4ab1df4a7cdad72515"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-4235c572804b442294d3453f06e30ebb" source="id-b04d99e596114c4ab1df4a7cdad72515" target="id-3e670d3dedb14a02af21b5174ecc640a"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-18db618d32e34936865a44780e87d2c1" source="id-c173d6dddbae480cb95a5c25b398ec07" target="id-b04d99e596114c4ab1df4a7cdad72515"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[status Nieopłacony]" id="id-34c944ae8677422fb54ba8a293b89971" source="id-b4c58b0628554cc399cabeea7e5be97a" target="id-9f895b44a6d54c65b72add8919351c6c"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-d168688f344d4ad49033c806da0061aa" source="id-be454dab5d1e4331bee2297050eec5f5" target="id-80288efd49864d9ba99de0a098dc2fe5"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-f1df534f2b2240f58ad654e294fc5589" source="id-b34d2cf9f2d74ba28ce9029623c67154" target="id-dc902c1d2c1d4b58b3c317ac9484b532"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-8f720028ef7048529fbd1dd7f4dc3ede" source="id-b34d2cf9f2d74ba28ce9029623c67154" target="id-dc902c1d2c1d4b58b3c317ac9484b532"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-094395816cfc4a32aea3cd5dcbbef8bb" source="id-be454dab5d1e4331bee2297050eec5f5" target="id-cffdfaa895004df8890982dd50d5e81e"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-2ec8407cb41b4dffbacb64e5f05a1616" source="id-dc902c1d2c1d4b58b3c317ac9484b532" target="id-bd61e35470ca46f4a2bebe7ecbd13ed8"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-a70df9060ab44195afabf9e0e69c7ee6" source="id-dc902c1d2c1d4b58b3c317ac9484b532" target="id-bd61e35470ca46f4a2bebe7ecbd13ed8"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-1850744196da4a769934e751a25db2aa" source="id-1ee3bbe916974cdb86fadf58a9ea3394" target="id-e623d5d8e90445d68b83581396e4ddb3"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-8206743b97b74c60b3916fa4a4c9e79d" source="id-8f5167c3413e4998907c3b4022b1fdeb" target="id-8638eb513bd44a578dbe3e6ab663e76e"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-5905d664fdf14e6798f7101001c8a2e1" source="id-8f5167c3413e4998907c3b4022b1fdeb" target="id-96253765180648729df9a14d585fc02f"/>
+    <element xsi:type="archimate:FlowRelationship" name="Zdjęcie numeru rejestracyjnego" id="id-7bba68264e7c421492223d5d833f67da" source="id-9756e64a150742eea3d41998236d107b" target="id-482dae565ae64d0988f7b397e0647e1a"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-8b0dd3a710004c7f96aa380af31a7917" source="id-482dae565ae64d0988f7b397e0647e1a" target="id-698f5050cbad41329fae1cbf52334235"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-cc75010cfeb6469bb80cd50b6b891110" source="id-4236c63451b4454dba539cf79930e03b" target="id-0487c24416cb4889aede67833ff332b7"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-30c51879a81f45be93dd4bf7926544c4" source="id-c1d4447c41504b2a8b550af82883296f" target="id-33f50d89bf1c447f8d6302f6e8773c0f"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-cfd408c7c4334c68804348cb02e465c6" source="id-c1d4447c41504b2a8b550af82883296f" target="id-e55b47a23cc346968a42aa5ada2e04bb"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-1b6bcd43037e48d7b056acecbf53a5ea" source="id-c1d4447c41504b2a8b550af82883296f" target="id-9756e64a150742eea3d41998236d107b"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-0cdd52a6efb74ddfa90207194b0b58b2" source="id-c1d4447c41504b2a8b550af82883296f" target="id-55461f98f6ad467bb8e0c6ee286f0d71"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-dd2de8944025481ea0e4b39f388f68ae" source="id-c1d4447c41504b2a8b550af82883296f" target="id-88aaa0c4e9534bf7be787447dc9ad2c8"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-7bddd7744d3f4a2f9fcdafd0c5b13284" source="id-c1d4447c41504b2a8b550af82883296f" target="id-c77d87d7319a4e6b8c7d4ef64f6bf748"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-d34c7f7113784e4eabb53d14fc79f0b7" source="id-c1d4447c41504b2a8b550af82883296f" target="id-5e4007934e8b4146aab25693277df9a0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-0670cf2926474c6cba7d244fb61ce109" source="id-bf7ad7c2cb724e498790f1081b291f6b" target="id-5e4007934e8b4146aab25693277df9a0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-bda210fe015d46628a3315fcc1c945ae" source="id-52b3438cc32a41b59e6ea95913f76296" target="id-5e4007934e8b4146aab25693277df9a0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-e3269de93f33429cacbb46555b8114a7" source="id-ca8daf9158134a6d88ad003eb4f9f98d" target="id-5e4007934e8b4146aab25693277df9a0"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-2d5e38cc1e2a4a8fae9d2d36277e0789" source="id-e623d5d8e90445d68b83581396e4ddb3" target="id-c413e4b2c99c4f138e61a0d7fe5fa20e"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-55c763e1acb74ee8955cbff620efa759" source="id-402dae21c40e4ce3a270955479c81b83" target="id-9668420f1f60455cab7d6b6a7bd83ca3"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-eaf8204f9cbe49168087791d5de5af80" source="id-728272b0b136495f9ac70328299f47a3" target="id-46eac46e3d724a579460e5651f876ea0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-8233420cb617437481a87393ae5f793c" source="id-07ab74f37b60440294417695efca180e" target="id-46eac46e3d724a579460e5651f876ea0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-02956401700f416f8382873f71086e15" source="id-9198b550faf242928a2165152889d4af" target="id-46eac46e3d724a579460e5651f876ea0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-f60455fa93974c009ab5279f5b6c1d49" source="id-c413e4b2c99c4f138e61a0d7fe5fa20e" target="id-46eac46e3d724a579460e5651f876ea0"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-58c36fbb048a471d984830de47994e94" source="id-fb67d764992344afb13ab4ac77ff46fb" target="id-46eac46e3d724a579460e5651f876ea0"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-d5380345eb9740d6939721843a6f4544" source="id-b414ebeb343445be85284513873669e1" target="id-402dae21c40e4ce3a270955479c81b83"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-5e22588b902a46e3bd91a1153324b909" source="id-c173d6dddbae480cb95a5c25b398ec07" target="id-9067485c57fb4ece99f66e4a0f08d9a6"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-3f5e2aac82ed4ab4922562aae85bcf73" source="id-cffdfaa895004df8890982dd50d5e81e" target="id-07ab74f37b60440294417695efca180e"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-ec1eab0cc35d49cbaa632c93e004e00d" source="id-bd61e35470ca46f4a2bebe7ecbd13ed8" target="id-728272b0b136495f9ac70328299f47a3"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-4f7f1a82042440e6a874eb6b380f0092" source="id-96253765180648729df9a14d585fc02f" target="id-9198b550faf242928a2165152889d4af"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-5be084f5384a4658ae83706987a7b3b9" source="id-8638eb513bd44a578dbe3e6ab663e76e" target="id-fb67d764992344afb13ab4ac77ff46fb"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-79279f6816344bbab3608855350ba68f" source="id-8898f0420632427e8f42afdb91454ae3" target="id-e623d5d8e90445d68b83581396e4ddb3"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-6ec7eca1667a49c2b79b9961965f2bdc" source="id-bca8f7141976450ebc435707b65745d6" target="id-4236c63451b4454dba539cf79930e03b"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-b2319701b2fc435dad977d165339978c" source="id-ac5891b9f8134cad90a57cf7bc700920" target="id-97cd33dee3eb4efbac54f561418c619b"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-293ca964fa9f474784a798df734100cc" source="id-eb3970d2e6b4416898e9287fc2c3036a" target="id-b34d2cf9f2d74ba28ce9029623c67154"/>
+    <element xsi:type="archimate:AccessRelationship" name="[Zamyka sesję]" id="id-102ae840551149c0be0aa5cf941221ca" source="id-5603b48663fc460f8825cee5196ff5ae" target="id-cf8acbac766c438a82862c34cc280527"/>
+    <element xsi:type="archimate:FlowRelationship" name="Dane z czujników" id="id-a4b787df7f5a405e9d51790dd4e9c2eb" source="id-c77d87d7319a4e6b8c7d4ef64f6bf748" target="id-bca8f7141976450ebc435707b65745d6"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-ed2963e1632d444bb37d32cb771be77a" source="id-ca8daf9158134a6d88ad003eb4f9f98d" target="id-d43e97a53c1046b19890c0a3812fdd69"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-a7d727a1b57c4944b6635a7416a13817" source="id-d43e97a53c1046b19890c0a3812fdd69" target="id-4d4188127133414492fe13b025abeee0"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-4eb92c7d9eb846619d8af01d5ea3b2cc" source="id-0487c24416cb4889aede67833ff332b7" target="id-8b2bbbcbec09448fa0cdd9e0fbeb591d"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-15ad5bfb8de44a6481445556fc6f29d0" source="id-8b2bbbcbec09448fa0cdd9e0fbeb591d" target="id-46eac46e3d724a579460e5651f876ea0"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-18ec2dfc4a8c4bb1b3e041f567456c4a" source="id-7cc07b37cd124910bb9b4e662a82faa7" target="id-eb5c78b767df496ea4e2384651708dbf"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-d5348d5b82a341dcb9c9c6e805d08b13" source="id-eb5c78b767df496ea4e2384651708dbf" target="id-c8080b425d914506a481552a43e719ee"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-2eade165346442bbab6c30c96337b6ec" source="id-c8080b425d914506a481552a43e719ee" target="id-1bc65b7de22b4b8da300fde940248285"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-4affd8a97d9149cea5c04eeff6a21da7" source="id-97cd33dee3eb4efbac54f561418c619b" target="id-80288efd49864d9ba99de0a098dc2fe5"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-c5c44d3687ec4783add5e7da64b08211" source="id-33f50d89bf1c447f8d6302f6e8773c0f" target="id-b28f314f275b4be699201f8bf3708f3c"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-66424cbc7d7f425f84b7657dd88ac644" source="id-e55b47a23cc346968a42aa5ada2e04bb" target="id-c31ad6f8a6624f21acecd6ed1af44b55"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-9937e46a39214cdca39cfd3a09021cea" source="id-52b3438cc32a41b59e6ea95913f76296" target="id-5b068ed6540b4107877881149dd44bef"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-5023f5cec2e548e98bbe21f065feb651" source="id-88aaa0c4e9534bf7be787447dc9ad2c8" target="id-451907045d4445278832c0e0f5631340"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-5d0c68ed60154a308416ac4282d5c503" source="id-4d4188127133414492fe13b025abeee0" target="id-d1b701c7764f4a4087a0bbcfa6261d00"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-63b736ffdccf4aaea8000c39a076b0af" source="id-4d4188127133414492fe13b025abeee0" target="id-5b068ed6540b4107877881149dd44bef"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-274f5206ac694d268c8f25a0a7d34138" source="id-bf7ad7c2cb724e498790f1081b291f6b" target="id-d1b701c7764f4a4087a0bbcfa6261d00"/>
+    <element xsi:type="archimate:FlowRelationship" name="Liczba miejsc wolnych w strefie" id="id-a8b523ad6a7f4425b11640ffa5625df4" source="id-bca8f7141976450ebc435707b65745d6" target="id-55461f98f6ad467bb8e0c6ee286f0d71"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-553d837b39cf42fbb393465a8bf1870b" source="id-4d4188127133414492fe13b025abeee0" target="id-d1b701c7764f4a4087a0bbcfa6261d00"/>
+    <element xsi:type="archimate:AssociationRelationship" name="Zasilanie stacji" id="id-4ad3fff8e6b241e1bdf89e7aafa779e1" source="id-67796daa936e469f94714221006291c6" target="id-5fc5f2558ef04b859d30a8571df17c9e"/>
+    <element xsi:type="archimate:FlowRelationship" name="Dane lokalne" id="id-3bd87c1980e64aa598d28c3bfdfe40cb" source="id-b28f314f275b4be699201f8bf3708f3c" target="id-54d6630f4de9442b811d77d60f862867"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-322e0dc80976406b86a35fce2a2a29f4" source="id-b28f314f275b4be699201f8bf3708f3c" target="id-9d8ce8ad99864fc9ada97ae16085da38"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-c5c11c515550404b9cbb83bc78890cec" source="id-9d8ce8ad99864fc9ada97ae16085da38" target="id-c31ad6f8a6624f21acecd6ed1af44b55"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-a7b0da0db0354de1b63cdec603cd5408" source="id-451907045d4445278832c0e0f5631340" target="id-9d8ce8ad99864fc9ada97ae16085da38"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-1edfff81ee0c4f8bb1e357bd056837d2" source="id-6a998bccb1ca4c999611ad1d320d8fd8" target="id-c1d4447c41504b2a8b550af82883296f"/>
+    <element xsi:type="archimate:FlowRelationship" id="id-8503e030f4f44dcda86af8cf3ee007ff" source="id-6a998bccb1ca4c999611ad1d320d8fd8" target="id-bca8f7141976450ebc435707b65745d6"/>
+    <element xsi:type="archimate:FlowRelationship" id="id-6108b4da12624aa59cde64facebef4b4" source="id-bca8f7141976450ebc435707b65745d6" target="id-6a998bccb1ca4c999611ad1d320d8fd8"/>
+    <element xsi:type="archimate:FlowRelationship" id="id-d11ce08d3f27465ca2dff0bf94857373" source="id-bca8f7141976450ebc435707b65745d6" target="id-6a998bccb1ca4c999611ad1d320d8fd8"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-a20ea485c7fb4bb2b640befcb575750a" source="id-0c1399e660d7462c9c17ac342194b348" target="id-0b961f1e485b4ef0af31d24533fc3558"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-2f51f00a61bb43c988aac32913407196" source="id-b8217fbd95e04be09e4ca5286de4e54d" target="id-c3e6cc2f778349eaa5ec0ab207bf7686"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Pewność &lt; 85%]" id="id-f9893ff8c15d4439b1cda0667a3d5301" source="id-c3e6cc2f778349eaa5ec0ab207bf7686" target="id-b8217fbd95e04be09e4ca5286de4e54d"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Poprawny kod]" id="id-000bb4f06f584e0893c1f9610341871c" source="id-b8217fbd95e04be09e4ca5286de4e54d" target="id-5603b48663fc460f8825cee5196ff5ae"/>
+    <element xsi:type="archimate:TriggeringRelationship" name="[Niepoprawny kod]" id="id-b1e210a3f8d1471dbf26fad196f0bf36" source="id-b8217fbd95e04be09e4ca5286de4e54d" target="id-f8b9b5d7593641e7bc678347dfb9d4e5"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-e39335fdd51c4fb3b2239eb73ceda056" source="id-c1d4447c41504b2a8b550af82883296f" target="id-5405443ac4fb412b99f75aae7028ca44"/>
+    <element xsi:type="archimate:FlowRelationship" id="id-c8de706e3ab54b728e76ab89ff852764" source="id-5405443ac4fb412b99f75aae7028ca44" target="id-6a998bccb1ca4c999611ad1d320d8fd8"/>
+  </folder>
+  <folder name="Views" id="id-978363baf2614f4b8315fcba7e0abb26" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Default View" id="id-775b9cea70704ba28f363573fde20134">
+      <child xsi:type="archimate:Group" id="id-a9b1e1f58d91404598e16c6709495452" name="Warstwa Motywacyjna" textAlignment="1" fillColor="#8080c0">
+        <bounds x="-96" y="-24" width="2737" height="744"/>
+        <child xsi:type="archimate:DiagramObject" id="id-e5173ce1a4c442fbad817111dd748be5" targetConnections="id-71036a528fe74bd495d704db1c92fa56" archimateElement="id-8aa9790c2c03436eae3146224bf8f1a2">
+          <bounds x="743" y="315" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-650a9e7c7aa34bfebe27a313862d01a7" targetConnections="id-9b323ecb83c043dbb217abfd22448ebe" archimateElement="id-6c6d90eb102a428994a0e621d36f2633">
+          <bounds x="600" y="222" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-1c8ce8266462470396cef05cd6222859" archimateElement="id-9d1efe1a86be4b15a1d813b8167ba6a0">
+          <bounds x="796" y="236" width="15" height="15"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-71036a528fe74bd495d704db1c92fa56" source="id-1c8ce8266462470396cef05cd6222859" target="id-e5173ce1a4c442fbad817111dd748be5" archimateRelationship="id-a681fa4689a244f99b9ead0509033a18"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9b323ecb83c043dbb217abfd22448ebe" source="id-1c8ce8266462470396cef05cd6222859" target="id-650a9e7c7aa34bfebe27a313862d01a7" archimateRelationship="id-284f281887a740bbb36773d9577e89e7"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-13938be2c2c44b398e871015a9ee2ecd" source="id-1c8ce8266462470396cef05cd6222859" target="id-b13a3f78daaa4c0fbbabcbefec8c8d99" archimateRelationship="id-fc061cb19df2410c97f3cb2b682cf76e"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9ccb15ee44cd4cfc9bda54e4f243e50a" source="id-1c8ce8266462470396cef05cd6222859" target="id-c72649860b7b45beb27a2f3607d2758d" archimateRelationship="id-42d4a3405053442c9e045c20df8a70f3"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-b13a3f78daaa4c0fbbabcbefec8c8d99" targetConnections="id-13938be2c2c44b398e871015a9ee2ecd" archimateElement="id-ef84637b7d354cfb85b9ab51f34a9578">
+          <bounds x="731" y="114" width="144" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-2624241d4e6a44fcb00109c4e53f48c2" targetConnections="id-206849e2b0b8477ca0da700d952ee3c3 id-4db008ee10814b7885e65b1e660d7bf4 id-d05fce14edfe4de98eff3ab26e5c5574 id-ae3baedd40064662b7a1c05c1f3dc13a id-930e0fa7e63347e098c5d2ae2b370c3c" archimateElement="id-2309e21ff97b45608fad4d30f4b68e46">
+          <bounds x="1164" y="452" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-8998aeba7521464b8df21160a09a8306" targetConnections="id-695d6285d1be46a88c8ec7deef0066d4 id-c5104aec9daf42e793ce6eef7c594d28 id-cc12d7f97b624cb8b17627e4b92bc1dd id-2d6139673ef34fdba97744884e168c32 id-596a5caa7f11477289633dcb19cb2b58 id-590081c7a3d14e7fa2f2c0976345ee95" archimateElement="id-46eac46e3d724a579460e5651f876ea0">
+          <bounds x="1320" y="624" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ae3baedd40064662b7a1c05c1f3dc13a" source="id-8998aeba7521464b8df21160a09a8306" target="id-2624241d4e6a44fcb00109c4e53f48c2" archimateRelationship="id-b20d5c0cd23d43eca55afc9bdf41bdca"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-3652006a9b2f43cb9a8b44b3abab6511" source="id-8998aeba7521464b8df21160a09a8306" target="id-38426ce06b344ee38bd5ca0184083179" archimateRelationship="id-df6185e443284c52b3f8be6670029529"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-acdfefc52c0b4994b991263c8c3d8a0a" source="id-8998aeba7521464b8df21160a09a8306" target="id-3a7df9fe90924d269f86ac34e80e2a0d" archimateRelationship="id-c918ea64ed724632968019dc2b4e2ba3"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-83d0634bf75a423cafba21a8da1a0cf6" source="id-8998aeba7521464b8df21160a09a8306" target="id-7d5e290c41534dc887ab4a62bc2cc46d" archimateRelationship="id-8fcd88ad4b984407906d7c392319091a"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-d5ad550025184517bafa3734076736d0" targetConnections="id-ead1bd1862754247944d6394d10b3c42" archimateElement="id-47b4061b496f4ebfb3d1b3dd09ffc2e1">
+          <bounds x="936" y="314" width="144" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-4db008ee10814b7885e65b1e660d7bf4" source="id-d5ad550025184517bafa3734076736d0" target="id-2624241d4e6a44fcb00109c4e53f48c2" archimateRelationship="id-e72dda8e41bb42749aea83d2b049b65b"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-1ee3e4835e6e40b2ba9ce2077e3e244c" targetConnections="id-990320eb270d45c2b4097b243d8db1d8" archimateElement="id-84a609980de943249d6ac64c427ef6c4">
+          <bounds x="1128" y="315" width="169" height="61"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-206849e2b0b8477ca0da700d952ee3c3" source="id-1ee3e4835e6e40b2ba9ce2077e3e244c" target="id-2624241d4e6a44fcb00109c4e53f48c2" archimateRelationship="id-d1e8364165b44ac09680b3e00bed39ab"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-93ad4a2d577b42a1a82675c1d2f24056" targetConnections="id-0f6d4684f9ff47bdb921d85ead4b1479" archimateElement="id-81844329eb94496d8cebd174a212d9c0">
+          <bounds x="1332" y="318" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-d05fce14edfe4de98eff3ab26e5c5574" source="id-93ad4a2d577b42a1a82675c1d2f24056" target="id-2624241d4e6a44fcb00109c4e53f48c2" archimateRelationship="id-57d76aaad2f04d21bc33061a331df89e"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-d4ff1f853909456c81a7436e6f76f3d5" archimateElement="id-f0da56aa15e14b5186f8b8ccce011d19">
+          <bounds x="1140" y="180" width="168" height="54"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-990320eb270d45c2b4097b243d8db1d8" source="id-d4ff1f853909456c81a7436e6f76f3d5" target="id-1ee3e4835e6e40b2ba9ce2077e3e244c" archimateRelationship="id-deb37006a4a14a0281f61ccd0058ec5e"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-330cf5b8d80641aa92682c6183a4b8c6" targetConnections="id-1ec6de1b05174576899f95a35738f967 id-405e7b61e1f44a7ca9f1c486320bdfa3" archimateElement="id-7e54591813614f0898fbca25ecb24f03">
+          <bounds x="1500" y="315" width="144" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e58b85e0e46742e49916465b03ebb0ac" source="id-330cf5b8d80641aa92682c6183a4b8c6" target="id-38426ce06b344ee38bd5ca0184083179" archimateRelationship="id-845674792d024bae8b749288f1693504"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-97e567f932bc4050a2f6e0405a3d1bc6" targetConnections="id-76d1e19e3d424cca83c39eae97c51888 id-0caafa97757945a788338d943892b02e" archimateElement="id-79b891e1b49e4b8fabae90f615102038">
+          <bounds x="1896" y="197" width="158" height="54"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-dca8fc8cf5f14db0892cbb6af121b288" source="id-97e567f932bc4050a2f6e0405a3d1bc6" target="id-3a7df9fe90924d269f86ac34e80e2a0d" archimateRelationship="id-93a008ad836e4a5b9f7dd4fb19b9020c"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-3a7df9fe90924d269f86ac34e80e2a0d" targetConnections="id-dca8fc8cf5f14db0892cbb6af121b288 id-acdfefc52c0b4994b991263c8c3d8a0a" archimateElement="id-6934cb95e60044c9800b2b890b0d9de4">
+          <bounds x="1943" y="504" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-7e8ef5d73c8a46c8954eae5efd96d458" archimateElement="id-da13c1dfffdd492e89a11f6fbe71bd7d">
+          <bounds x="817" y="492" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-7027469b415f426d9538a02f4b746be8" source="id-7e8ef5d73c8a46c8954eae5efd96d458" target="id-7d5e290c41534dc887ab4a62bc2cc46d" archimateRelationship="id-8d69f45f249042cc9a61528de88d98c9"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-01319eaf1943443f855b8cb394408719" archimateElement="id-6d4e31ac32844369b048764f99b308eb">
+          <bounds x="1915" y="60" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0caafa97757945a788338d943892b02e" source="id-01319eaf1943443f855b8cb394408719" target="id-97e567f932bc4050a2f6e0405a3d1bc6" archimateRelationship="id-391524663d8f4a54b6b197c7e1efa1c9"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-348e8bc272134af2addd0ef9166e6cb3" archimateElement="id-aa234c0bc7c04878a25659da1631eadd">
+          <bounds x="1800" y="421" width="144" height="48"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-8a0709bd7f7848408459d618a87e9f6a" source="id-348e8bc272134af2addd0ef9166e6cb3" target="id-38426ce06b344ee38bd5ca0184083179" archimateRelationship="id-e1fdf808a2c543c9b657f785f84c86a7"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-a0f9c703dd754b08a8ea3812cde35f6b" archimateElement="id-b52fe49947bb4ac5953a975b17e16f8c">
+          <bounds x="1681" y="233" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-405e7b61e1f44a7ca9f1c486320bdfa3" source="id-a0f9c703dd754b08a8ea3812cde35f6b" target="id-330cf5b8d80641aa92682c6183a4b8c6" archimateRelationship="id-802f91d71f6a46bea4bec7a41a32a3a8"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-c72649860b7b45beb27a2f3607d2758d" targetConnections="id-9ccb15ee44cd4cfc9bda54e4f243e50a" archimateElement="id-263a7791f6ea42c0b1b5899bcc756ff8">
+          <bounds x="960" y="156" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ead1bd1862754247944d6394d10b3c42" source="id-c72649860b7b45beb27a2f3607d2758d" target="id-d5ad550025184517bafa3734076736d0" archimateRelationship="id-1f9367aa67a6484b93f549c3f0550609"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-38426ce06b344ee38bd5ca0184083179" targetConnections="id-e58b85e0e46742e49916465b03ebb0ac id-3652006a9b2f43cb9a8b44b3abab6511 id-8a0709bd7f7848408459d618a87e9f6a" archimateElement="id-e2292bcceb5f40b09060f892b60d8039">
+          <bounds x="1572" y="456" width="144" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-9bc08db862e54bbfad9afdf3f7a9f860" archimateElement="id-a2bdb82ce5e0449abb3acfe841c8b7f7">
+          <bounds x="817" y="402" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ac147f61fc344ffe9eb0a871f422f89b" source="id-9bc08db862e54bbfad9afdf3f7a9f860" target="id-7d5e290c41534dc887ab4a62bc2cc46d" archimateRelationship="id-716c54ab267941948986338cd499c559"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-43780cb6aaec4e86a288f280f87f7ecc" archimateElement="id-4ae009cf6c4f4cbbb4e324edee817fd5">
+          <bounds x="817" y="588" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0b6a2d3b48074921a11ae35a78336335" source="id-43780cb6aaec4e86a288f280f87f7ecc" target="id-7d5e290c41534dc887ab4a62bc2cc46d" archimateRelationship="id-d41802071bec4b88a648e42a0112f138"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-2f3e22e0609041c6999e6a6a51367b65" archimateElement="id-43766a6cb7f946deba95e953222ee9ee">
+          <bounds x="1356" y="168" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0f6d4684f9ff47bdb921d85ead4b1479" source="id-2f3e22e0609041c6999e6a6a51367b65" target="id-93ad4a2d577b42a1a82675c1d2f24056" archimateRelationship="id-a52d9af0c3da468bb99023a1f84063f6"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-1ec6de1b05174576899f95a35738f967" source="id-2f3e22e0609041c6999e6a6a51367b65" target="id-330cf5b8d80641aa92682c6183a4b8c6" archimateRelationship="id-260b081e092640189c09ce14c2963326"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-76d1e19e3d424cca83c39eae97c51888" source="id-2f3e22e0609041c6999e6a6a51367b65" target="id-97e567f932bc4050a2f6e0405a3d1bc6" archimateRelationship="id-70f8f1f3b65b42d38a2b854f45de5247"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-8dbc2e2deaeb4edfa2e4c5fb0442271a" archimateElement="id-b39c69edd55e474f87735ace13fe5a04">
+          <bounds x="1368" y="450" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-930e0fa7e63347e098c5d2ae2b370c3c" source="id-8dbc2e2deaeb4edfa2e4c5fb0442271a" target="id-2624241d4e6a44fcb00109c4e53f48c2" archimateRelationship="id-57aec9d4d9394e1e914e468816a27c91"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-7d5e290c41534dc887ab4a62bc2cc46d" targetConnections="id-83d0634bf75a423cafba21a8da1a0cf6 id-ac147f61fc344ffe9eb0a871f422f89b id-7027469b415f426d9538a02f4b746be8 id-0b6a2d3b48074921a11ae35a78336335" archimateElement="id-05e367303b9e4de0a24cc1050574f5bf">
+          <bounds x="996" y="468" width="120" height="55"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:Group" id="id-afbfc73b5ff44f3aa4efebad7e318650" name="Warstwa biznesowa" textAlignment="1" fillColor="#ffff80">
+        <bounds x="-96" y="719" width="2736" height="1154"/>
+        <child xsi:type="archimate:DiagramObject" id="id-0608783216ba4076b258026a07e6b8f6" targetConnections="id-c31a63b276464bb59bd32c3676620a27 id-93bb377b86174b9b91b8c0d4ac1d9035" archimateElement="id-9198b550faf242928a2165152889d4af">
+          <bounds x="49" y="761" width="816" height="289"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-8d249cd3067f4b98b970117d65392c61" source="id-0608783216ba4076b258026a07e6b8f6" target="id-63daf06961c34594a1b497d29bbb9921" archimateRelationship="id-3a2e3c1a1626448c9c9c66f2ee4ff812"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-4999a3833f434726a010a07c55f0da83" source="id-0608783216ba4076b258026a07e6b8f6" target="id-f0a1b2e319174a0d9bed4d55b4f29d8a" archimateRelationship="id-11de58952d9c4cc7a20dcddff95766b0"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-3f4ca5428b4b415ea9c0dc650a265dae" source="id-0608783216ba4076b258026a07e6b8f6" target="id-89051aec15f24396bf2b4fb7abd8c5aa" archimateRelationship="id-3b5c2aa7b34e40c39af200abdaa28fb5"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-cc12d7f97b624cb8b17627e4b92bc1dd" source="id-0608783216ba4076b258026a07e6b8f6" target="id-8998aeba7521464b8df21160a09a8306" archimateRelationship="id-02956401700f416f8382873f71086e15">
+            <bendpoint startX="129" startY="-771" endX="-794" endY="239"/>
+          </sourceConnection>
+          <child xsi:type="archimate:DiagramObject" id="id-63daf06961c34594a1b497d29bbb9921" targetConnections="id-8d249cd3067f4b98b970117d65392c61 id-0b647567e1b147bbaaf14850da15327f id-eedc736d566d40138630b7f12a0bbd49" archimateElement="id-3e670d3dedb14a02af21b5174ecc640a">
+            <bounds x="672" y="88" width="120" height="72"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-354bfd031267452b9a24fdf3ecbf0d81" source="id-63daf06961c34594a1b497d29bbb9921" target="id-3f684ed923844aff855e229c088e89e7" archimateRelationship="id-2d2c27310a7340ffb9476e02864338ef"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-f0a1b2e319174a0d9bed4d55b4f29d8a" targetConnections="id-4999a3833f434726a010a07c55f0da83 id-432522bc91ba4d30bc18c6474e492c50" archimateElement="id-fc6000f31626491bb5edb2735f89e913">
+            <bounds x="312" y="96" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-c31a63b276464bb59bd32c3676620a27" source="id-f0a1b2e319174a0d9bed4d55b4f29d8a" target="id-0608783216ba4076b258026a07e6b8f6" archimateRelationship="id-c38c822b601549248990dc1b497e280e"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-0b647567e1b147bbaaf14850da15327f" source="id-f0a1b2e319174a0d9bed4d55b4f29d8a" target="id-63daf06961c34594a1b497d29bbb9921" archimateRelationship="id-4b4d82a8cc7f4da69a0031f14a87ab9d"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-ed32061e59d34180bcf0876337753ac4" source="id-f0a1b2e319174a0d9bed4d55b4f29d8a" target="id-54c60266818a4d65b3090ad0a0a73444" archimateRelationship="id-0c3346d8abcf472e931e5da4b9f76ac2"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-0b04a156f80b48e39487ed15d4b0d62f" archimateElement="id-c34ec4a13bb844b39d534ba8d5210f18">
+            <bounds x="12" y="86" width="120" height="75"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-17bdf359e727464696b3f6ff6a4191ce" source="id-0b04a156f80b48e39487ed15d4b0d62f" target="id-5e56654b33384784ab18e9445a3336db" archimateRelationship="id-839af7f0361b4b8089691bc670b7edeb"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-3f684ed923844aff855e229c088e89e7" targetConnections="id-354bfd031267452b9a24fdf3ecbf0d81" archimateElement="id-cf8acbac766c438a82862c34cc280527">
+            <bounds x="672" y="216" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-5e56654b33384784ab18e9445a3336db" targetConnections="id-17bdf359e727464696b3f6ff6a4191ce" archimateElement="id-c3e6cc2f778349eaa5ec0ab207bf7686">
+            <bounds x="156" y="96" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-432522bc91ba4d30bc18c6474e492c50" source="id-5e56654b33384784ab18e9445a3336db" target="id-f0a1b2e319174a0d9bed4d55b4f29d8a" archimateRelationship="id-2d2610b9cdda4f4aaa63c059e26b4b22"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-984ff43da44942f092e2c48b48a01297" source="id-5e56654b33384784ab18e9445a3336db" target="id-845da8fb1ee048b4882c8e1aff79d7c9" archimateRelationship="id-67a2d7f3d9ba49ddbaa59bb51bbf8fdc"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-845da8fb1ee048b4882c8e1aff79d7c9" targetConnections="id-984ff43da44942f092e2c48b48a01297" archimateElement="id-8c82210a3c434d65a595c651ac78219e">
+            <bounds x="156" y="204" width="133" height="60"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-54c60266818a4d65b3090ad0a0a73444" targetConnections="id-ed32061e59d34180bcf0876337753ac4 id-616cee064d3e489498fd64770b3133c5" archimateElement="id-b04d99e596114c4ab1df4a7cdad72515">
+            <bounds x="492" y="215" width="121" height="58"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-eedc736d566d40138630b7f12a0bbd49" source="id-54c60266818a4d65b3090ad0a0a73444" target="id-63daf06961c34594a1b497d29bbb9921" archimateRelationship="id-4235c572804b442294d3453f06e30ebb"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-e0f1463775294e328f2fb92be33cfca1" archimateElement="id-8683f2ed35a548fd95773b9959d5241c">
+          <bounds x="660" y="1067" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-4e655906e52b40cd9902e9999e689c9e" source="id-e0f1463775294e328f2fb92be33cfca1" target="id-c74d45da24294e16a6e9b8f5a6a7cab3" archimateRelationship="id-930c2cac4fa64e6580c72d28bc3a2af3"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-f756f347aa8d428d87bb993c896e8af7" archimateElement="id-fc570db1c5b64c89a8b8f7d4bcf340ff">
+          <bounds x="240" y="431" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e73238c183bb41f2a571c013807ee81c" source="id-f756f347aa8d428d87bb993c896e8af7" target="id-c74fb7b1b39342bc9c6c6d0e5193c2a4" archimateRelationship="id-0f8aeb18d7034f94886403e5e9c45ff4"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-c74fb7b1b39342bc9c6c6d0e5193c2a4" targetConnections="id-e73238c183bb41f2a571c013807ee81c id-a9b5fcc70a2c43b780c6c7cf300f430c" archimateElement="id-5dd4679bd9da466cb83a340a6688187b">
+          <bounds x="240" y="545" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-c74d45da24294e16a6e9b8f5a6a7cab3" targetConnections="id-4e655906e52b40cd9902e9999e689c9e" archimateElement="id-c173d6dddbae480cb95a5c25b398ec07">
+          <bounds x="492" y="1067" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-616cee064d3e489498fd64770b3133c5" source="id-c74d45da24294e16a6e9b8f5a6a7cab3" target="id-54c60266818a4d65b3090ad0a0a73444" archimateRelationship="id-18db618d32e34936865a44780e87d2c1"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-89051aec15f24396bf2b4fb7abd8c5aa" targetConnections="id-3f4ca5428b4b415ea9c0dc650a265dae" archimateElement="id-5b19cc359dbd4a1989d17109bd4c3b39">
+          <bounds x="60" y="623" width="126" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-a9b5fcc70a2c43b780c6c7cf300f430c" source="id-89051aec15f24396bf2b4fb7abd8c5aa" target="id-c74fb7b1b39342bc9c6c6d0e5193c2a4" archimateRelationship="id-65bdea1af9084950a6aca3eb6cce91b8"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-4eb3d1d0697c4f6fb43b301a5249b36d" targetConnections="id-fb26abc56840457e8b9bd7cf2ac25de9" archimateElement="id-07ab74f37b60440294417695efca180e">
+          <bounds x="1595" y="156" width="878" height="288"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-d5d64cc78d8046c8bccb9750ae6880ed" source="id-4eb3d1d0697c4f6fb43b301a5249b36d" target="id-c6d72151045d4ec5a39914ea7b4177e1" archimateRelationship="id-bce9bb75890b4a8ebbf12c2b7a233fec"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-97461af7e541425983a15c309262278e" source="id-4eb3d1d0697c4f6fb43b301a5249b36d" target="id-a63169e2535e45a0be20150f58a6e4a6" archimateRelationship="id-31e920ca79bc4044a8da855a2a249796"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-3be705c0fe6a495d88b24a98caf023b9" source="id-4eb3d1d0697c4f6fb43b301a5249b36d" target="id-ef24a130350447a7a00b0cf692fb9cce" archimateRelationship="id-12466ee065b848d8a4fbfe59dead1eae"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-16898c368cf2458c9ee2ab7020e87f0f" source="id-4eb3d1d0697c4f6fb43b301a5249b36d" target="id-99425fcd69c6491bb27272ebd08a478c" archimateRelationship="id-5d7038c607d14098956ee93dc9d4dfd1"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-c5104aec9daf42e793ce6eef7c594d28" source="id-4eb3d1d0697c4f6fb43b301a5249b36d" target="id-8998aeba7521464b8df21160a09a8306" archimateRelationship="id-8233420cb617437481a87393ae5f793c"/>
+          <child xsi:type="archimate:DiagramObject" id="id-c6d72151045d4ec5a39914ea7b4177e1" targetConnections="id-d5d64cc78d8046c8bccb9750ae6880ed id-febaafa6c45f4fb897653e05a71f7f71 id-c88b69ae90334995978a438180e406de" archimateElement="id-a4e38ae01ea242d2b59b422f26817d55">
+            <bounds x="240" y="106" width="146" height="70"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-0568ac3f1bde42f899c94110f84170ee" source="id-c6d72151045d4ec5a39914ea7b4177e1" target="id-a63169e2535e45a0be20150f58a6e4a6" archimateRelationship="id-3651dc28d4264a7b854fdde31a2d9f76"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-a63169e2535e45a0be20150f58a6e4a6" targetConnections="id-97461af7e541425983a15c309262278e id-0568ac3f1bde42f899c94110f84170ee" archimateElement="id-8bd755b8b1214dd4a4456b96cf6d05a0">
+            <bounds x="420" y="113" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-af6850513f744fbcab385fa2d3b3de19" source="id-a63169e2535e45a0be20150f58a6e4a6" target="id-ef24a130350447a7a00b0cf692fb9cce" archimateRelationship="id-a3ab6ba90ae246e5bacc9a5030955c0a"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-ddb1e7d9521c4b9a9cc69fb94c3565f3" source="id-a63169e2535e45a0be20150f58a6e4a6" target="id-858ab08c0a3c4763a6aa44926f181cf9" archimateRelationship="id-3f0acd2181544804b5a523170e03be00"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-5da2c25dad0c4b65b12fdc9559acb628" source="id-a63169e2535e45a0be20150f58a6e4a6" target="id-f003ff0029494751a6fa8390559bd789" archimateRelationship="id-6f1d83c2f3dc4e55b9f37a129dfaa6fb"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-ef24a130350447a7a00b0cf692fb9cce" targetConnections="id-3be705c0fe6a495d88b24a98caf023b9 id-af6850513f744fbcab385fa2d3b3de19 id-6a8a63034cdd47329dad8c4035a56964" archimateElement="id-5fc5f2558ef04b859d30a8571df17c9e">
+            <bounds x="744" y="90" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-2f8f92eb72d14f3f883b377d4642ed14" source="id-ef24a130350447a7a00b0cf692fb9cce" target="id-d3bb37b62e434fae8a1c97e26da3c278" archimateRelationship="id-517d59a16f1740faa2e852ede5c82821"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-cecf30036c2c4d20b9840dc426315245" archimateElement="id-1775e854f915457284217964e0de0e48">
+            <bounds x="84" y="113" width="121" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-febaafa6c45f4fb897653e05a71f7f71" source="id-cecf30036c2c4d20b9840dc426315245" target="id-c6d72151045d4ec5a39914ea7b4177e1" archimateRelationship="id-6141a089519c4f688344137b44406d99"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-858ab08c0a3c4763a6aa44926f181cf9" targetConnections="id-ddb1e7d9521c4b9a9cc69fb94c3565f3" archimateElement="id-de2f9f07b365423ca9a4f12fe4091f05">
+            <bounds x="648" y="24" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-d3bb37b62e434fae8a1c97e26da3c278" targetConnections="id-2f8f92eb72d14f3f883b377d4642ed14" archimateElement="id-7c2b471e0b024a6dabc8c4ac54fec39d">
+            <bounds x="744" y="204" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-f003ff0029494751a6fa8390559bd789" targetConnections="id-5da2c25dad0c4b65b12fdc9559acb628" archimateElement="id-cf8acbac766c438a82862c34cc280527">
+            <bounds x="420" y="204" width="120" height="55"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-99425fcd69c6491bb27272ebd08a478c" targetConnections="id-16898c368cf2458c9ee2ab7020e87f0f" archimateElement="id-5d00aae83e6a461c97c2e88390f6fdf5">
+          <bounds x="2052" y="59" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-5621feb5e6104ec6b080699c24a11d4b" source="id-99425fcd69c6491bb27272ebd08a478c" target="id-f4b6010e0cc64acea2fae4bc24588557" archimateRelationship="id-aac7bc2653e84123aec22d047237ac00"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-44ef7f543c5e46389ab3d2583a789f2c" targetConnections="id-62acce15dbf0469797247d45b08137f5" archimateElement="id-728272b0b136495f9ac70328299f47a3">
+          <bounds x="600" y="167" width="984" height="265"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9adbcbf92ba14755a5d39b5f6ef9b297" source="id-44ef7f543c5e46389ab3d2583a789f2c" target="id-3281c12ae6be441da6a36dcdbbcfc7f2" archimateRelationship="id-6043e5d57db14277a3b4e8f7b27f2200"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9619e2863d6040eab5c7c0be864eb23c" source="id-44ef7f543c5e46389ab3d2583a789f2c" target="id-023cc3c4d2b24c768b9f77f973621f99" archimateRelationship="id-874990c6da714d3eb84642ae8d2deb1e"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-931109b1a84f41839722e4b066810a51" source="id-44ef7f543c5e46389ab3d2583a789f2c" target="id-e5d7af94029d428aa34da72eb12892b4" archimateRelationship="id-b2e9635f88fd432e9e10f572d8715e55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0e3a29a49e284f5cbbfe020a08834512" source="id-44ef7f543c5e46389ab3d2583a789f2c" target="id-ba2e005905cc4a7399951502556d515e" archimateRelationship="id-9a387a57e5104deaa66db4cfca401025"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-84bb58bb25564dae8f508a0f1eee0d49" source="id-44ef7f543c5e46389ab3d2583a789f2c" target="id-70d07d4e234546748dbfbf85a6d89f02" archimateRelationship="id-14d04123592e4597bd13091da4fb29e8"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-695d6285d1be46a88c8ec7deef0066d4" source="id-44ef7f543c5e46389ab3d2583a789f2c" target="id-8998aeba7521464b8df21160a09a8306" archimateRelationship="id-eaf8204f9cbe49168087791d5de5af80"/>
+          <child xsi:type="archimate:DiagramObject" id="id-3281c12ae6be441da6a36dcdbbcfc7f2" targetConnections="id-9adbcbf92ba14755a5d39b5f6ef9b297 id-0b514da203724c458555f9f35caa8e8d" archimateElement="id-7cf89a0421794c39944fc746af855b85">
+            <bounds x="12" y="93" width="157" height="85"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-7ccf2a2c900c49608e53e9e8f407a524" source="id-3281c12ae6be441da6a36dcdbbcfc7f2" target="id-023cc3c4d2b24c768b9f77f973621f99" archimateRelationship="id-ae00a84b680746bb87c85f3138e8a2d9"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-023cc3c4d2b24c768b9f77f973621f99" targetConnections="id-9619e2863d6040eab5c7c0be864eb23c id-7ccf2a2c900c49608e53e9e8f407a524 id-e62afa3fed2d48f7ba4ccce85fd6b6f5" archimateElement="id-548a0e08666c4962bb619392d2536484">
+            <bounds x="192" y="104" width="133" height="64"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-48225f08ddbd475eaac726d6602d82b9" source="id-023cc3c4d2b24c768b9f77f973621f99" target="id-e5d7af94029d428aa34da72eb12892b4" archimateRelationship="id-f14e89f3e0264879afa5fcad34a64640"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-1d9804a1916e4c579b815374e6b3149f" source="id-023cc3c4d2b24c768b9f77f973621f99" target="id-ab3791c364a84d07bfb5db46359cf455" archimateRelationship="id-43c091784c4e44539fdf5b752468dbad"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-9a1417453db04100b7f64de60b77c6e0" source="id-023cc3c4d2b24c768b9f77f973621f99" target="id-bb4dfa4ef7e84471bc96929f3fe4a134" archimateRelationship="id-c1664b14acd64eaa933d5e027e92d80c"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-e5d7af94029d428aa34da72eb12892b4" targetConnections="id-931109b1a84f41839722e4b066810a51 id-48225f08ddbd475eaac726d6602d82b9 id-56012b7f13e94c119051647dad37df79" archimateElement="id-9668420f1f60455cab7d6b6a7bd83ca3">
+            <bounds x="361" y="108" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-0a302ade1fef44b6961e7c203a62e4c8" source="id-e5d7af94029d428aa34da72eb12892b4" target="id-ba2e005905cc4a7399951502556d515e" archimateRelationship="id-3ed65e8bf3d1433dae43ab8f867dcde9"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-ba2e005905cc4a7399951502556d515e" targetConnections="id-0e3a29a49e284f5cbbfe020a08834512 id-0a302ade1fef44b6961e7c203a62e4c8" archimateElement="id-0c1399e660d7462c9c17ac342194b348">
+            <bounds x="516" y="108" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-fefffec12eb6442c8941546de147db4a" source="id-ba2e005905cc4a7399951502556d515e" target="id-70d07d4e234546748dbfbf85a6d89f02" archimateRelationship="id-b43c0932665d45a8996da24734445f85"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-15530e2ab2214341997e7be0ca0c6a60" source="id-ba2e005905cc4a7399951502556d515e" target="id-98bbb83504eb4e42834fba34f3fc1003" archimateRelationship="id-74fdb0f8872a4031bc3b0b8603f40fbc"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-ee3438d78eab44309e3e18a101ff838f" source="id-ba2e005905cc4a7399951502556d515e" target="id-8717a3b321994636b9aa10775f3eff13" archimateRelationship="id-a20ea485c7fb4bb2b640befcb575750a"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-70d07d4e234546748dbfbf85a6d89f02" targetConnections="id-84bb58bb25564dae8f508a0f1eee0d49 id-fefffec12eb6442c8941546de147db4a" archimateElement="id-e34b5d90c9df4070ad5c4dbbec9ac8e7">
+            <bounds x="696" y="108" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-af84fcd8e3a34defa254861f402652d9" source="id-70d07d4e234546748dbfbf85a6d89f02" target="id-8857e6558c774a709f83fc742509843f" archimateRelationship="id-f2e0557a3175448b92308fe7732d15af"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-98bbb83504eb4e42834fba34f3fc1003" targetConnections="id-15530e2ab2214341997e7be0ca0c6a60" archimateElement="id-cc8873c9d62f40aa92011d4fd8906832">
+            <bounds x="480" y="192" width="96" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-8857e6558c774a709f83fc742509843f" targetConnections="id-af84fcd8e3a34defa254861f402652d9" archimateElement="id-a4eb50eac2e44b59a92de53a205e10d6">
+            <bounds x="852" y="101" width="120" height="70"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-ab3791c364a84d07bfb5db46359cf455" targetConnections="id-1d9804a1916e4c579b815374e6b3149f" archimateElement="id-cf8acbac766c438a82862c34cc280527">
+            <bounds x="264" y="12" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-bb4dfa4ef7e84471bc96929f3fe4a134" targetConnections="id-9a1417453db04100b7f64de60b77c6e0" archimateElement="id-7c2b471e0b024a6dabc8c4ac54fec39d">
+            <bounds x="132" y="12" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-8717a3b321994636b9aa10775f3eff13" targetConnections="id-ee3438d78eab44309e3e18a101ff838f" archimateElement="id-0b961f1e485b4ef0af31d24533fc3558">
+            <bounds x="588" y="192" width="96" height="55"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-9dabedc778024c61b1b89271663fa4f1" targetConnections="id-b8b6de4752d24e909ffb77cd8a3e19d0" archimateElement="id-402dae21c40e4ce3a270955479c81b83">
+          <bounds x="852" y="468" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-56012b7f13e94c119051647dad37df79" source="id-9dabedc778024c61b1b89271663fa4f1" target="id-e5d7af94029d428aa34da72eb12892b4" archimateRelationship="id-55c763e1acb74ee8955cbff620efa759"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-63f5131ad6e647e59b095323526505cc" targetConnections="id-9381d4f9f15c459fb7b3b4839776064c" archimateElement="id-fb67d764992344afb13ab4ac77ff46fb">
+          <bounds x="923" y="702" width="889" height="352"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-f6729f52036344b3a4c1482ad950a452" source="id-63f5131ad6e647e59b095323526505cc" target="id-340e18fc8e2e417884699d34fe9dc67d" archimateRelationship="id-1998e4fd241d47e3b764ffa69b68ea73"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ac8c861a7e06476d8b11f2db443ceaa8" source="id-63f5131ad6e647e59b095323526505cc" target="id-ebdddec424a344dd9792efb88e7ca49b" archimateRelationship="id-01ee3100ccc04073a439ab3a35296be0"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-93a50e17d8074cdb851ab3d66fdebc29" source="id-63f5131ad6e647e59b095323526505cc" target="id-955b7d0eacb543b58d64da317d8a8f8f" archimateRelationship="id-f5c75907850c4049a2d9f6633b2201f1"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e7b402f0f80b4cafb5d52d1a9f862593" source="id-63f5131ad6e647e59b095323526505cc" target="id-308e23f4912a4c8bb35324e0b4e33baa" archimateRelationship="id-14fcda2728b04875a05e1680ab3fa53c"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-dde53d7281054ee29cbd53cf5f7bfe72" source="id-63f5131ad6e647e59b095323526505cc" target="id-20c79fbc33f0423daa579de12651e4cf" archimateRelationship="id-0b81884bf344458f852f59716f0a9ecd"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-596a5caa7f11477289633dcb19cb2b58" source="id-63f5131ad6e647e59b095323526505cc" target="id-8998aeba7521464b8df21160a09a8306" archimateRelationship="id-58c36fbb048a471d984830de47994e94">
+            <bendpoint startX="1206" startY="-496" endX="1193" endY="527"/>
+            <bendpoint startX="1206" startY="-813" endX="1193" endY="210"/>
+          </sourceConnection>
+          <child xsi:type="archimate:DiagramObject" id="id-955b7d0eacb543b58d64da317d8a8f8f" targetConnections="id-93a50e17d8074cdb851ab3d66fdebc29 id-40d4009628004eb68efb1236ac10d93d" archimateElement="id-c3e6cc2f778349eaa5ec0ab207bf7686">
+            <bounds x="168" y="131" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-281529a5771049e886fab370e9f42303" source="id-955b7d0eacb543b58d64da317d8a8f8f" target="id-340e18fc8e2e417884699d34fe9dc67d" archimateRelationship="id-11682ab45dcc40a5b23bde4ab2510d20"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-852121fce7344551830d0ad25bbf06f2" source="id-955b7d0eacb543b58d64da317d8a8f8f" target="id-dae6bbac55794676abffabf552f3eb12" archimateRelationship="id-f9893ff8c15d4439b1cda0667a3d5301"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-ebdddec424a344dd9792efb88e7ca49b" targetConnections="id-ac8c861a7e06476d8b11f2db443ceaa8 id-cc98fd42d0c3467ea7d7a5b8308a4c57" archimateElement="id-9f895b44a6d54c65b72add8919351c6c">
+            <bounds x="276" y="264" width="157" height="48"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-308e23f4912a4c8bb35324e0b4e33baa" targetConnections="id-e7b402f0f80b4cafb5d52d1a9f862593 id-9c4413bbfdbe468f99f65feefc1df755 id-a7a9480dc2ac42909c3953b887dba85e" archimateElement="id-5603b48663fc460f8825cee5196ff5ae">
+            <bounds x="744" y="131" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-968a82b14e1b44c5953d51368996afe2" source="id-308e23f4912a4c8bb35324e0b4e33baa" target="id-c2579f483af444a094a288c18554d64e" archimateRelationship="id-102ae840551149c0be0aa5cf941221ca"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-340e18fc8e2e417884699d34fe9dc67d" targetConnections="id-f6729f52036344b3a4c1482ad950a452 id-281529a5771049e886fab370e9f42303" archimateElement="id-b4c58b0628554cc399cabeea7e5be97a">
+            <bounds x="336" y="119" width="120" height="79"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-9c4413bbfdbe468f99f65feefc1df755" source="id-340e18fc8e2e417884699d34fe9dc67d" target="id-308e23f4912a4c8bb35324e0b4e33baa" archimateRelationship="id-1ad24d864cca489aa9d4a25b102576d2"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-f59301a599744a08bd55e0ebdcd3cab3" source="id-340e18fc8e2e417884699d34fe9dc67d" target="id-9f4bb6e9a3aa42caae515759d386d7a9" archimateRelationship="id-a28221bcf4f94c74960b8b68b4577ac5"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-cc98fd42d0c3467ea7d7a5b8308a4c57" source="id-340e18fc8e2e417884699d34fe9dc67d" target="id-ebdddec424a344dd9792efb88e7ca49b" archimateRelationship="id-34c944ae8677422fb54ba8a293b89971">
+              <bendpoint startX="-42" startY="63" endY="-67"/>
+            </sourceConnection>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-3bf0667d7aa44023b19817485f844a5b" archimateElement="id-3f70ad1e256c46bc820fc7aca3048eb0">
+            <bounds x="12" y="122" width="120" height="73"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-40d4009628004eb68efb1236ac10d93d" source="id-3bf0667d7aa44023b19817485f844a5b" target="id-955b7d0eacb543b58d64da317d8a8f8f" archimateRelationship="id-fc0e6200aea64b9f9ab5eb54c38bf0cc"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-9f4bb6e9a3aa42caae515759d386d7a9" targetConnections="id-f59301a599744a08bd55e0ebdcd3cab3" archimateElement="id-eb1671e02ea844eeb113f28188543adf">
+            <bounds x="588" y="245" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-c2579f483af444a094a288c18554d64e" targetConnections="id-968a82b14e1b44c5953d51368996afe2" archimateElement="id-cf8acbac766c438a82862c34cc280527">
+            <bounds x="744" y="245" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-dae6bbac55794676abffabf552f3eb12" targetConnections="id-852121fce7344551830d0ad25bbf06f2" archimateElement="id-b8217fbd95e04be09e4ca5286de4e54d">
+            <bounds x="324" y="36" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-a7a9480dc2ac42909c3953b887dba85e" source="id-dae6bbac55794676abffabf552f3eb12" target="id-308e23f4912a4c8bb35324e0b4e33baa" archimateRelationship="id-000bb4f06f584e0893c1f9610341871c"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-84924411c53d4df68e793fbe1ce37c8a" source="id-dae6bbac55794676abffabf552f3eb12" target="id-530f60c435db4fdcbd93ee56fffcd30a" archimateRelationship="id-b1e210a3f8d1471dbf26fad196f0bf36"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-530f60c435db4fdcbd93ee56fffcd30a" targetConnections="id-84924411c53d4df68e793fbe1ce37c8a" archimateElement="id-f8b9b5d7593641e7bc678347dfb9d4e5">
+            <bounds x="696" y="36" width="157" height="48"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-20c79fbc33f0423daa579de12651e4cf" targetConnections="id-dde53d7281054ee29cbd53cf5f7bfe72" archimateElement="id-3b60c6ad0a204c109a83e880c4d0bdab">
+          <bounds x="1068" y="599" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-63be03ba633a46aa92e3e3e2304ba352" source="id-20c79fbc33f0423daa579de12651e4cf" target="id-d6e0af2c352545fe9a8f2211c04ce30c" archimateRelationship="id-4d6158cd4e4f4e4e9024f6c060e8039a"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-c67625a121e2476ab928b7f744b7c53f" targetConnections="id-ffc7ed7ac68f4d4d8da09a20a98a7ee1" archimateElement="id-c413e4b2c99c4f138e61a0d7fe5fa20e">
+          <bounds x="1883" y="768" width="794" height="276"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-90cd3a421d1142f6a420cf4e04cbcb78" source="id-c67625a121e2476ab928b7f744b7c53f" target="id-27fe0022b5394e58b58adf9fe03eb468" archimateRelationship="id-e072778d47ce474a920a8c7b6a569eed"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-7cb91e1609ec4720bd2dbff46e5d7aed" source="id-c67625a121e2476ab928b7f744b7c53f" target="id-bc78bf8bc70647939dadf28f8200d045" archimateRelationship="id-a898eb089cb1441b9bd03fce4c94bc97"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0039d80dea36451e92504e335282aa0e" source="id-c67625a121e2476ab928b7f744b7c53f" target="id-67a44778c7b14a7697681677031a4f5a" archimateRelationship="id-663a3fb58f1f47508983c9174e0e8993"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-70a00d0e9fe54f8d80ba684192bd5cc0" source="id-c67625a121e2476ab928b7f744b7c53f" target="id-91df352c244048658daac6052d3b4395" archimateRelationship="id-b86e25fde08f40a0a6dd10453f36f8c2"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-2d6139673ef34fdba97744884e168c32" source="id-c67625a121e2476ab928b7f744b7c53f" target="id-8998aeba7521464b8df21160a09a8306" archimateRelationship="id-f60455fa93974c009ab5279f5b6c1d49">
+            <bendpoint startX="348" startY="-805" endX="1261" endY="181"/>
+          </sourceConnection>
+          <child xsi:type="archimate:DiagramObject" id="id-27fe0022b5394e58b58adf9fe03eb468" targetConnections="id-90cd3a421d1142f6a420cf4e04cbcb78 id-0c03eafd320d485cbfe100a59e9cd284" archimateElement="id-89df7a3bccbd4cccb5d1bfc55011fbac">
+            <bounds x="216" y="120" width="133" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-a5ec73e666f3458486d7648724e4b426" source="id-27fe0022b5394e58b58adf9fe03eb468" target="id-91df352c244048658daac6052d3b4395" archimateRelationship="id-47d31960222a492fa03f91e21dcffb4e"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-bc78bf8bc70647939dadf28f8200d045" targetConnections="id-7cb91e1609ec4720bd2dbff46e5d7aed id-92e7b7705bae4b54bba359a0dff17f69" archimateElement="id-17a81602a17344fbac547ed195d468a6">
+            <bounds x="612" y="120" width="132" height="54"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-91df352c244048658daac6052d3b4395" targetConnections="id-70a00d0e9fe54f8d80ba684192bd5cc0 id-a5ec73e666f3458486d7648724e4b426 id-7707ba6011534d0ea82f91bc544ced2d" archimateElement="id-9067485c57fb4ece99f66e4a0f08d9a6">
+            <bounds x="408" y="120" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-92e7b7705bae4b54bba359a0dff17f69" source="id-91df352c244048658daac6052d3b4395" target="id-bc78bf8bc70647939dadf28f8200d045" archimateRelationship="id-63d31f8f6a414168ab4bf95797f87924"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-304c82c44ae24473b1057048e7f5b265" source="id-91df352c244048658daac6052d3b4395" target="id-0465c60a6cf846cd9958d558954a9d94" archimateRelationship="id-ce654b1157fd48fbb402530368c50fa8"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-9f0e549f118c4166adbf4c7df8c7ad71" source="id-91df352c244048658daac6052d3b4395" target="id-d41e9cac3d9a4716bb8abb8f1c49a20c" archimateRelationship="id-1ccfe8dc2bb44d2281c5cf02ca950a59"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-0f8cd4219fc7424ea066c6757ed5a25d" source="id-91df352c244048658daac6052d3b4395" target="id-b1aa975a476e426e9a75e7de323060ee" archimateRelationship="id-ae26c8eb144d4180a4670cad3ee9c08b"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-0146b3d0e8b24e69b5bb5ee1d37b1584" source="id-91df352c244048658daac6052d3b4395" target="id-cf0c788500984392a652f2ff59eeadae" archimateRelationship="id-280a9aa0fa364b7baab90d3eccdd3c7b"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-203d1ec2ea214eeeb7fbae8201048446" archimateElement="id-d7b79090cf454ef99ae74525788c14a0">
+            <bounds x="24" y="120" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-0c03eafd320d485cbfe100a59e9cd284" source="id-203d1ec2ea214eeeb7fbae8201048446" target="id-27fe0022b5394e58b58adf9fe03eb468" archimateRelationship="id-ec547dd61f6c4066af913d58d11eff8f"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-0465c60a6cf846cd9958d558954a9d94" targetConnections="id-304c82c44ae24473b1057048e7f5b265" archimateElement="id-7c2b471e0b024a6dabc8c4ac54fec39d">
+            <bounds x="312" y="36" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-d41e9cac3d9a4716bb8abb8f1c49a20c" targetConnections="id-9f0e549f118c4166adbf4c7df8c7ad71" archimateElement="id-cf8acbac766c438a82862c34cc280527">
+            <bounds x="444" y="36" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-cf0c788500984392a652f2ff59eeadae" targetConnections="id-0146b3d0e8b24e69b5bb5ee1d37b1584" archimateElement="id-75ed554df6ae4bc6995e87f392c0fd75">
+            <bounds x="336" y="204" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-b1aa975a476e426e9a75e7de323060ee" targetConnections="id-0f8cd4219fc7424ea066c6757ed5a25d" archimateElement="id-94058ff2a3a64e8d98e1fbe3b2816172">
+            <bounds x="468" y="204" width="120" height="55"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-67a44778c7b14a7697681677031a4f5a" targetConnections="id-0039d80dea36451e92504e335282aa0e" archimateElement="id-2cd7b4d430004007a0afc14d0a344c23">
+          <bounds x="2353" y="648" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-dc5b7c5540fc449db2251474dddf58c4" source="id-67a44778c7b14a7697681677031a4f5a" target="id-2638dc3106e048bfad8489d84ec089cc" archimateRelationship="id-0bdc61311ab74ec7b1cdf4b7a709505c"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-d4f55c5bffba4e39a2c94cfc1912a951" targetConnections="id-c0a5ff1cdca64dbf86929e463326873a" archimateElement="id-67796daa936e469f94714221006291c6">
+          <bounds x="2052" y="491" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-6a8a63034cdd47329dad8c4035a56964" source="id-d4f55c5bffba4e39a2c94cfc1912a951" target="id-ef24a130350447a7a00b0cf692fb9cce" archimateRelationship="id-4ad3fff8e6b241e1bdf89e7aafa779e1"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-ecbafa095d2645fcb9707765e7be6c46" archimateElement="id-b414ebeb343445be85284513873669e1">
+          <bounds x="1896" y="488" width="120" height="61"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-c0a5ff1cdca64dbf86929e463326873a" source="id-ecbafa095d2645fcb9707765e7be6c46" target="id-d4f55c5bffba4e39a2c94cfc1912a951" archimateRelationship="id-b3c6f02f931f449ebef9465ce2e8eb62"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-f4b6010e0cc64acea2fae4bc24588557" targetConnections="id-5621feb5e6104ec6b080699c24a11d4b" archimateElement="id-5dd4679bd9da466cb83a340a6688187b">
+          <bounds x="1764" y="59" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-c88b69ae90334995978a438180e406de" source="id-f4b6010e0cc64acea2fae4bc24588557" target="id-c6d72151045d4ec5a39914ea7b4177e1" archimateRelationship="id-d1deecaefe93492ab223a96d1fb31cfa"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-fa91b0d549d44ed3aec82080a43bcfce" archimateElement="id-5dd4679bd9da466cb83a340a6688187b">
+          <bounds x="672" y="479" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0b514da203724c458555f9f35caa8e8d" source="id-fa91b0d549d44ed3aec82080a43bcfce" target="id-3281c12ae6be441da6a36dcdbbcfc7f2" archimateRelationship="id-ea3c7bbb4bbc434187a5e2eaf5380f7d"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e62afa3fed2d48f7ba4ccce85fd6b6f5" source="id-fa91b0d549d44ed3aec82080a43bcfce" target="id-023cc3c4d2b24c768b9f77f973621f99" archimateRelationship="id-29086369e7bb40c7b529db031809d953"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-2638dc3106e048bfad8489d84ec089cc" targetConnections="id-dc5b7c5540fc449db2251474dddf58c4" archimateElement="id-5dd4679bd9da466cb83a340a6688187b">
+          <bounds x="2148" y="648" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-d6e0af2c352545fe9a8f2211c04ce30c" targetConnections="id-63be03ba633a46aa92e3e3e2304ba352" archimateElement="id-5dd4679bd9da466cb83a340a6688187b">
+          <bounds x="1068" y="509" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-ca0c0ca3db4142819413e68bb054d899" archimateElement="id-c173d6dddbae480cb95a5c25b398ec07">
+          <bounds x="2508" y="1067" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-7707ba6011534d0ea82f91bc544ced2d" source="id-ca0c0ca3db4142819413e68bb054d899" target="id-91df352c244048658daac6052d3b4395" archimateRelationship="id-5e22588b902a46e3bd91a1153324b909">
+            <bendpoint startX="-74" startY="-141" endX="142" endY="40"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-9b65962e66734c3cb73e74a4b3249716" archimateElement="id-b414ebeb343445be85284513873669e1">
+          <bounds x="852" y="563" width="120" height="61"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b8b6de4752d24e909ffb77cd8a3e19d0" source="id-9b65962e66734c3cb73e74a4b3249716" target="id-9dabedc778024c61b1b89271663fa4f1" archimateRelationship="id-d5380345eb9740d6939721843a6f4544"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-39c9675543474c76993607b04b3ec363" targetConnections="id-4732debaad9f41c3a6167ce148bcd8d6" archimateElement="id-8b2bbbcbec09448fa0cdd9e0fbeb591d">
+          <bounds x="12" y="180" width="566" height="229"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-590081c7a3d14e7fa2f2c0976345ee95" source="id-39c9675543474c76993607b04b3ec363" target="id-8998aeba7521464b8df21160a09a8306" archimateRelationship="id-15ad5bfb8de44a6481445556fc6f29d0">
+            <bendpoint startX="262" startY="-199" endX="-842" endY="200"/>
+            <bendpoint startX="637" startY="-295" endX="-467" endY="104"/>
+          </sourceConnection>
+          <child xsi:type="archimate:DiagramObject" id="id-7417335531e34efc9c398edefdd3911d" archimateElement="id-7cc07b37cd124910bb9b4e662a82faa7">
+            <bounds x="12" y="93" width="109" height="61"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-6a430e4c6011470fb984a013bc81140d" source="id-7417335531e34efc9c398edefdd3911d" target="id-dd53cc1988434bc0bcc6625672eabf48" archimateRelationship="id-18ec2dfc4a8c4bb1b3e041f567456c4a"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-864e5ca3bc024a7f981d8c24d5e00c25" targetConnections="id-8bd7f681e8c14f72800e9d890d75be89" archimateElement="id-1bc65b7de22b4b8da300fde940248285">
+            <bounds x="444" y="104" width="108" height="45"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-dd53cc1988434bc0bcc6625672eabf48" targetConnections="id-6a430e4c6011470fb984a013bc81140d" archimateElement="id-eb5c78b767df496ea4e2384651708dbf">
+            <bounds x="156" y="88" width="109" height="72"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-c7ec8b8168c04e46a4ae8e9e12d2059a" source="id-dd53cc1988434bc0bcc6625672eabf48" target="id-922ad68cfa6c4ccbac03a64506052a1d" archimateRelationship="id-d5348d5b82a341dcb9c9c6e805d08b13"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-922ad68cfa6c4ccbac03a64506052a1d" targetConnections="id-c7ec8b8168c04e46a4ae8e9e12d2059a" archimateElement="id-c8080b425d914506a481552a43e719ee">
+            <bounds x="288" y="99" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-8bd7f681e8c14f72800e9d890d75be89" source="id-922ad68cfa6c4ccbac03a64506052a1d" target="id-864e5ca3bc024a7f981d8c24d5e00c25" archimateRelationship="id-2eade165346442bbab6c30c96337b6ec"/>
+          </child>
+        </child>
+      </child>
+      <child xsi:type="archimate:Group" id="id-167cfc574b2f42f6840aeb75b848b7a7" name="Warstwa aplikacji" textAlignment="1" fillColor="#80ffff">
+        <bounds x="-95" y="1872" width="2736" height="853"/>
+        <child xsi:type="archimate:DiagramObject" id="id-2cb5eee12a2a49dc816c55ad82fa6798" targetConnections="id-bb4be914ccc44e31b3e0ba3499451ed9 id-b74dbe7f43134f40a620000abc81288b" archimateElement="id-c31ad6f8a6624f21acecd6ed1af44b55">
+          <bounds x="936" y="108" width="504" height="220"/>
+          <child xsi:type="archimate:DiagramObject" id="id-bb5e0c9cd42546fa94c79d8eb26a7bdc" archimateElement="id-8da14d9741a94b47b282232034fbb443">
+            <bounds x="372" y="69" width="108" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-850d6edd53cc47abba805ce06b897a39" archimateElement="id-f16d615498aa40e9a0f6a734f5e44389">
+            <bounds x="48" y="69" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-3110506305264f9f82d5590f109e5dd2" targetConnections="id-b50b22d57dca40ac98c53835269b531a" archimateElement="id-dc902c1d2c1d4b58b3c317ac9484b532">
+            <bounds x="204" y="69" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-00f0ebdb3a294fa494d8e3570da594e7" source="id-3110506305264f9f82d5590f109e5dd2" target="id-06e3a46468f44a16a1773551fd830ebe" archimateRelationship="id-2ec8407cb41b4dffbacb64e5f05a1616"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-8cac72dedef64d079ad6cacd5356f607" archimateElement="id-cf7339e22f0e436bb7289383f0146051">
+            <bounds x="84" y="156" width="168" height="50"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-31262b0414bb41389cc958f21cd1656a" targetConnections="id-cba2c16e2b7348f186ca62a8d51d8c4b id-ce753b75aabe4738bbb7dae355e45ea8" archimateElement="id-5b068ed6540b4107877881149dd44bef">
+          <bounds x="1560" y="152" width="541" height="188"/>
+          <child xsi:type="archimate:DiagramObject" id="id-18a3d6c7df2f4eb48ded2841ee642a45" archimateElement="id-cf7339e22f0e436bb7289383f0146051">
+            <bounds x="180" y="77" width="168" height="50"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-1a0e4b2af58945ec9744e55edffc9d66" archimateElement="id-f16d615498aa40e9a0f6a734f5e44389">
+            <bounds x="24" y="72" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-67cde3f13d5741449f335c925457dff2" targetConnections="id-f8f5b673084d46e88588838b3833d06c" archimateElement="id-dc902c1d2c1d4b58b3c317ac9484b532">
+            <bounds x="372" y="74" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-11edacb903484c909fb605f8dd073680" source="id-67cde3f13d5741449f335c925457dff2" target="id-06e3a46468f44a16a1773551fd830ebe" archimateRelationship="id-a70df9060ab44195afabf9e0e69c7ee6">
+              <bendpoint startX="-120" startY="-120" endX="264" endY="71"/>
+            </sourceConnection>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-4285ca533c04447f831211e56ecb8874" targetConnections="id-42d2f33611fc41bdac60c3e7852c02ca" archimateElement="id-4d4188127133414492fe13b025abeee0">
+          <bounds x="1368" y="522" width="660" height="252"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ce753b75aabe4738bbb7dae355e45ea8" source="id-4285ca533c04447f831211e56ecb8874" target="id-31262b0414bb41389cc958f21cd1656a" archimateRelationship="id-63b736ffdccf4aaea8000c39a076b0af">
+            <bendpoint startX="123" startY="-188" endX="81" endY="203"/>
+          </sourceConnection>
+          <sourceConnection xsi:type="archimate:Connection" id="id-fcd89fe847c348db979a2204316ae64a" source="id-4285ca533c04447f831211e56ecb8874" target="id-55d1049269464f8daa94442f429f01d0" archimateRelationship="id-553d837b39cf42fbb393465a8bf1870b"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-2d92ff384aa94991a4366e4c9262aa9a" source="id-4285ca533c04447f831211e56ecb8874" target="id-55d1049269464f8daa94442f429f01d0" archimateRelationship="id-5d0c68ed60154a308416ac4282d5c503"/>
+          <child xsi:type="archimate:DiagramObject" id="id-4026b4f9f1824856ae60eed48e745fd3" targetConnections="id-2fe578c69fa14e1ea1c6ea3b9461a124" archimateElement="id-54d6630f4de9442b811d77d60f862867">
+            <bounds x="96" y="36" width="128" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-652f37f1da2b4079aea4042974139b48" archimateElement="id-8898f0420632427e8f42afdb91454ae3">
+            <bounds x="384" y="36" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-b65ebfc519e74463b12d9f0cea5eaa60" source="id-652f37f1da2b4079aea4042974139b48" target="id-9d77d4fb5bcc4f8fa44404e1ac288304" archimateRelationship="id-79279f6816344bbab3608855350ba68f"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-55d1049269464f8daa94442f429f01d0" targetConnections="id-99a221a09b01492287b94ee5007f5e6c id-fcd89fe847c348db979a2204316ae64a id-2d92ff384aa94991a4366e4c9262aa9a" archimateElement="id-d1b701c7764f4a4087a0bbcfa6261d00">
+            <bounds x="84" y="120" width="490" height="109"/>
+            <child xsi:type="archimate:DiagramObject" id="id-649d2e79287840159b911793640aaf65" archimateElement="id-1ee3bbe916974cdb86fadf58a9ea3394">
+              <bounds x="170" y="36" width="157" height="58"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-21911db672a841618e99d4019745135e" source="id-649d2e79287840159b911793640aaf65" target="id-9d77d4fb5bcc4f8fa44404e1ac288304" archimateRelationship="id-1850744196da4a769934e751a25db2aa"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-23a773ddcf5540489157f17f6d0fdc1f" archimateElement="id-51334408c02c4e8ea263d521547c6611">
+              <bounds x="26" y="37" width="120" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-0204a7af70d7495bb0b25401ac0d228e" archimateElement="id-0e3fb107c277443c8e5d7238297db351">
+              <bounds x="349" y="37" width="120" height="55"/>
+            </child>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-456ecbac83f14e9089286f5c486c822c" targetConnections="id-f242665cbfcb4b598d2fd65122b06a60 id-bd33f41d6b934cc8bcd3f8a9bc21cbba" archimateElement="id-80288efd49864d9ba99de0a098dc2fe5">
+          <bounds x="2520" y="318" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-cfc7fea36f3a49df910013355555fc71" targetConnections="id-4b1c3077d184413c954fa1784ebf2882 id-e1c45b466e574e9a8103bab09c26b7ca" archimateElement="id-bca8f7141976450ebc435707b65745d6">
+          <bounds x="576" y="719" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b3197621ad974d858b8a3c609657b255" source="id-cfc7fea36f3a49df910013355555fc71" target="id-064bf78d817642b2b56120f7c8832eee" archimateRelationship="id-6ec7eca1667a49c2b79b9961965f2bdc"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-4dcd6f4c636a411abd59846b14a53167" source="id-cfc7fea36f3a49df910013355555fc71" target="id-ef2ec6bf05a24acd8c8972d114da5df2" archimateRelationship="id-a8b523ad6a7f4425b11640ffa5625df4"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-8c24e62bf19348959a79a1b6d88dc199" source="id-cfc7fea36f3a49df910013355555fc71" target="id-d12bac0f4bc64d4a8af1acec1fd06655" archimateRelationship="id-d11ce08d3f27465ca2dff0bf94857373">
+            <bendpoint startX="-108" startY="13" endX="12" endY="-319"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-06e3a46468f44a16a1773551fd830ebe" targetConnections="id-00f0ebdb3a294fa494d8e3570da594e7 id-11edacb903484c909fb605f8dd073680" archimateElement="id-bd61e35470ca46f4a2bebe7ecbd13ed8">
+          <bounds x="1548" y="36" width="120" height="54"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-62acce15dbf0469797247d45b08137f5" source="id-06e3a46468f44a16a1773551fd830ebe" target="id-44ef7f543c5e46389ab3d2583a789f2c" archimateRelationship="id-ec1eab0cc35d49cbaa632c93e004e00d">
+            <bendpoint startX="244" startY="-35" endX="761" endY="882"/>
+            <bendpoint startX="244" startY="-275" endX="761" endY="642"/>
+            <bendpoint startX="235" startY="-486" endX="752" endY="431"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-6aae643679604249aa19ebaf8e00ca65" targetConnections="id-8e145e8ead1845c2af2eb06e81b0478c" archimateElement="id-451907045d4445278832c0e0f5631340">
+          <bounds x="2316" y="144" width="397" height="144"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-579aeaab9cc044b98f5e6cbb9cf98b62" source="id-6aae643679604249aa19ebaf8e00ca65" target="id-7ba97c7a84e74ce8ae38ba0ec090684c" archimateRelationship="id-a7b0da0db0354de1b63cdec603cd5408">
+            <bendpoint startX="-123" startY="118" endX="1430" endY="-77"/>
+            <bendpoint startX="-747" startY="243" endX="806" endY="48"/>
+          </sourceConnection>
+          <child xsi:type="archimate:DiagramObject" id="id-d62f6b86c40c400a914ddbf84d0ea94e" archimateElement="id-be454dab5d1e4331bee2297050eec5f5">
+            <bounds x="252" y="48" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-4e84158fc9f44804b54048236c84c384" source="id-d62f6b86c40c400a914ddbf84d0ea94e" target="id-51f37fb7c4714244a1d599f9523a4c59" archimateRelationship="id-094395816cfc4a32aea3cd5dcbbef8bb"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-f242665cbfcb4b598d2fd65122b06a60" source="id-d62f6b86c40c400a914ddbf84d0ea94e" target="id-456ecbac83f14e9089286f5c486c822c" archimateRelationship="id-d168688f344d4ad49033c806da0061aa"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-f838cf09ed5d4643b1039f61482de248" archimateElement="id-f16d615498aa40e9a0f6a734f5e44389">
+            <bounds x="60" y="48" width="120" height="55"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-51f37fb7c4714244a1d599f9523a4c59" targetConnections="id-4e84158fc9f44804b54048236c84c384" archimateElement="id-cffdfaa895004df8890982dd50d5e81e">
+          <bounds x="2593" y="48" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-fb26abc56840457e8b9bd7cf2ac25de9" source="id-51f37fb7c4714244a1d599f9523a4c59" target="id-4eb3d1d0697c4f6fb43b301a5249b36d" archimateRelationship="id-3f5e2aac82ed4ab4922562aae85bcf73">
+            <bendpoint startX="55" startY="-835" endX="674" endY="93"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-a2cbecac137741c183d27df6d663b8b9" targetConnections="id-62a5d0bb7a314fcb923436d4290ec9cb" archimateElement="id-96253765180648729df9a14d585fc02f">
+          <bounds x="288" y="264" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-93bb377b86174b9b91b8c0d4ac1d9035" source="id-a2cbecac137741c183d27df6d663b8b9" target="id-0608783216ba4076b258026a07e6b8f6" archimateRelationship="id-4f7f1a82042440e6a874eb6b380f0092">
+            <bendpoint startX="-199" startY="-254" endX="28" endY="351"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-960007f78ad44c8a88a1f625e806379b" targetConnections="id-f75b198705984f7ab1be0382b3a0fb54" archimateElement="id-8638eb513bd44a578dbe3e6ab663e76e">
+          <bounds x="444" y="264" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9381d4f9f15c459fb7b3b4839776064c" source="id-960007f78ad44c8a88a1f625e806379b" target="id-63f5131ad6e647e59b095323526505cc" archimateRelationship="id-5be084f5384a4658ae83706987a7b3b9"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-9d77d4fb5bcc4f8fa44404e1ac288304" targetConnections="id-21911db672a841618e99d4019745135e id-b65ebfc519e74463b12d9f0cea5eaa60" archimateElement="id-e623d5d8e90445d68b83581396e4ddb3">
+          <bounds x="2136" y="480" width="132" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ffc7ed7ac68f4d4d8da09a20a98a7ee1" source="id-9d77d4fb5bcc4f8fa44404e1ac288304" target="id-c67625a121e2476ab928b7f744b7c53f" archimateRelationship="id-2d5e38cc1e2a4a8fae9d2d36277e0789"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-97710d7a16fb45adafaf18348cd049b5" archimateElement="id-eb3970d2e6b4416898e9287fc2c3036a">
+          <bounds x="1656" y="381" width="119" height="61"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-da25e50ddf88445bba4596968c125c01" source="id-97710d7a16fb45adafaf18348cd049b5" target="id-25a117bd590a463b9ce881e10f618827" archimateRelationship="id-293ca964fa9f474784a798df734100cc"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-2c102ac82a8443298d0a919a3b339355" targetConnections="id-6008318a486e452b9dad5da55560e1a3" archimateElement="id-0487c24416cb4889aede67833ff332b7">
+          <bounds x="84" y="529" width="130" height="59"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-4732debaad9f41c3a6167ce148bcd8d6" source="id-2c102ac82a8443298d0a919a3b339355" target="id-39c9675543474c76993607b04b3ec363" archimateRelationship="id-4eb92c7d9eb846619d8af01d5ea3b2cc">
+            <bendpoint startX="-43" startY="-569" endX="-170" endY="848"/>
+            <bendpoint startX="-120" startY="-675" endX="-266" endY="742"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-065a2c43a1ba49c982d425b7c31d8752" targetConnections="id-e7f9f1916da14f8290c5bf70b96303ad" archimateElement="id-b28f314f275b4be699201f8bf3708f3c">
+          <bounds x="372" y="456" width="445" height="199"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-2fe578c69fa14e1ea1c6ea3b9461a124" source="id-065a2c43a1ba49c982d425b7c31d8752" target="id-4026b4f9f1824856ae60eed48e745fd3" archimateRelationship="id-3bd87c1980e64aa598d28c3bfdfe40cb"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-2e82dd7c697f4a2f8b68521363ae90f6" source="id-065a2c43a1ba49c982d425b7c31d8752" target="id-7ba97c7a84e74ce8ae38ba0ec090684c" archimateRelationship="id-322e0dc80976406b86a35fce2a2a29f4"/>
+          <child xsi:type="archimate:DiagramObject" id="id-f149bb670fc14be2b76bfa153964044b" archimateElement="id-8f5167c3413e4998907c3b4022b1fdeb">
+            <bounds x="36" y="42" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-f75b198705984f7ab1be0382b3a0fb54" source="id-f149bb670fc14be2b76bfa153964044b" target="id-960007f78ad44c8a88a1f625e806379b" archimateRelationship="id-8206743b97b74c60b3916fa4a4c9e79d"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-62a5d0bb7a314fcb923436d4290ec9cb" source="id-f149bb670fc14be2b76bfa153964044b" target="id-a2cbecac137741c183d27df6d663b8b9" archimateRelationship="id-5905d664fdf14e6798f7101001c8a2e1"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-064bf78d817642b2b56120f7c8832eee" targetConnections="id-b3197621ad974d858b8a3c609657b255" archimateElement="id-4236c63451b4454dba539cf79930e03b">
+            <bounds x="36" y="125" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-6008318a486e452b9dad5da55560e1a3" source="id-064bf78d817642b2b56120f7c8832eee" target="id-2c102ac82a8443298d0a919a3b339355" archimateRelationship="id-cc75010cfeb6469bb80cd50b6b891110"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-68c299b94690433a88380fd27060147c" archimateElement="id-ac5891b9f8134cad90a57cf7bc700920">
+            <bounds x="307" y="36" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-a13b46d6a94a453290b914b80ac8e9ca" source="id-68c299b94690433a88380fd27060147c" target="id-4e74363fde2c497d8f8aba3f77b2e4de" archimateRelationship="id-b2319701b2fc435dad977d165339978c"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-a3626ddc747244bfa9edf6f04b60d591" targetConnections="id-cf004f01a4b1411c8c9c885c784e7ddc" archimateElement="id-698f5050cbad41329fae1cbf52334235">
+            <bounds x="300" y="108" width="133" height="72"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-1bf6c9a1f9f24465ad2c8d92156bcd5d" archimateElement="id-dbe02590437642a786d6f30ae3efd243">
+            <bounds x="168" y="71" width="120" height="55"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-25a117bd590a463b9ce881e10f618827" targetConnections="id-da25e50ddf88445bba4596968c125c01" archimateElement="id-b34d2cf9f2d74ba28ce9029623c67154">
+          <bounds x="1463" y="384" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b50b22d57dca40ac98c53835269b531a" source="id-25a117bd590a463b9ce881e10f618827" target="id-3110506305264f9f82d5590f109e5dd2" archimateRelationship="id-f1df534f2b2240f58ad654e294fc5589"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-f8f5b673084d46e88588838b3833d06c" source="id-25a117bd590a463b9ce881e10f618827" target="id-67cde3f13d5741449f335c925457dff2" archimateRelationship="id-8f720028ef7048529fbd1dd7f4dc3ede"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-9070c916a15b46f4a9e7c1476b01ec6b" targetConnections="id-b96823e598a4412999e5f85521d53228" archimateElement="id-482dae565ae64d0988f7b397e0647e1a">
+          <bounds x="912" y="600" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-cf004f01a4b1411c8c9c885c784e7ddc" source="id-9070c916a15b46f4a9e7c1476b01ec6b" target="id-a3626ddc747244bfa9edf6f04b60d591" archimateRelationship="id-8b0dd3a710004c7f96aa380af31a7917"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-4e74363fde2c497d8f8aba3f77b2e4de" targetConnections="id-a13b46d6a94a453290b914b80ac8e9ca" archimateElement="id-97cd33dee3eb4efbac54f561418c619b">
+          <bounds x="912" y="468" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-bd33f41d6b934cc8bcd3f8a9bc21cbba" source="id-4e74363fde2c497d8f8aba3f77b2e4de" target="id-456ecbac83f14e9089286f5c486c822c" archimateRelationship="id-4affd8a97d9149cea5c04eeff6a21da7">
+            <bendpoint startX="805" startY="13" endX="-803" endY="162"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-7ba97c7a84e74ce8ae38ba0ec090684c" targetConnections="id-2e82dd7c697f4a2f8b68521363ae90f6 id-579aeaab9cc044b98f5e6cbb9cf98b62" archimateElement="id-9d8ce8ad99864fc9ada97ae16085da38">
+          <bounds x="900" y="384" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b74dbe7f43134f40a620000abc81288b" source="id-7ba97c7a84e74ce8ae38ba0ec090684c" target="id-2cb5eee12a2a49dc816c55ad82fa6798" archimateRelationship="id-c5c11c515550404b9cbb83bc78890cec"/>
+        </child>
+      </child>
+      <child xsi:type="archimate:Group" id="id-b0d40ecfc4c94b1fb2791e278b5ffd08" name="Warstwa technologiczna" textAlignment="1" fillColor="#80ff80">
+        <bounds x="-96" y="2724" width="2736" height="577"/>
+        <child xsi:type="archimate:DiagramObject" id="id-280f9aedbdae42ec940d71b2c2e89737" targetConnections="id-3df68a2b13134e5581906e5942643b9f" archimateElement="id-9756e64a150742eea3d41998236d107b">
+          <bounds x="1116" y="84" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b96823e598a4412999e5f85521d53228" source="id-280f9aedbdae42ec940d71b2c2e89737" target="id-9070c916a15b46f4a9e7c1476b01ec6b" archimateRelationship="id-7bba68264e7c421492223d5d833f67da"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-fea7c3aec42d453aa96a20e9e7849b6e" archimateElement="id-52b3438cc32a41b59e6ea95913f76296">
+          <bounds x="2016" y="156" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-d9145447794e4e83841999979a82d8d8" source="id-fea7c3aec42d453aa96a20e9e7849b6e" target="id-297de49457cc4e26b6b56f8e21c6fbb9" archimateRelationship="id-bda210fe015d46628a3315fcc1c945ae"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-cba2c16e2b7348f186ca62a8d51d8c4b" source="id-fea7c3aec42d453aa96a20e9e7849b6e" target="id-31262b0414bb41389cc958f21cd1656a" archimateRelationship="id-9937e46a39214cdca39cfd3a09021cea"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-c53e20c7cefa4fce995879943b96d3c1" archimateElement="id-bf7ad7c2cb724e498790f1081b291f6b">
+          <bounds x="1511" y="145" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-7abbf36e11d84c5c9afc1f509531f2b1" source="id-c53e20c7cefa4fce995879943b96d3c1" target="id-297de49457cc4e26b6b56f8e21c6fbb9" archimateRelationship="id-0670cf2926474c6cba7d244fb61ce109"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-99a221a09b01492287b94ee5007f5e6c" source="id-c53e20c7cefa4fce995879943b96d3c1" target="id-55d1049269464f8daa94442f429f01d0" archimateRelationship="id-274f5206ac694d268c8f25a0a7d34138"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-f822720e38354f4c91254a9b91b92de6" targetConnections="id-529d939480ff41f9b3deb9863b1347a4" archimateElement="id-c1d4447c41504b2a8b550af82883296f">
+          <bounds x="1476" y="324" width="155" height="61"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-5b5cf8ff621b4cc5a7221e43ccc5b10a" source="id-f822720e38354f4c91254a9b91b92de6" target="id-d32e0b452f8e44c08eedfdb5152fa151" archimateRelationship="id-30c51879a81f45be93dd4bf7926544c4"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-6c1400f8155e457db44eb446e53c120f" source="id-f822720e38354f4c91254a9b91b92de6" target="id-20dbac8e3ac34804b76d067730bd6665" archimateRelationship="id-cfd408c7c4334c68804348cb02e465c6"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-3df68a2b13134e5581906e5942643b9f" source="id-f822720e38354f4c91254a9b91b92de6" target="id-280f9aedbdae42ec940d71b2c2e89737" archimateRelationship="id-1b6bcd43037e48d7b056acecbf53a5ea"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-c10df89ea13a4ffea3f9edc9102e30f6" source="id-f822720e38354f4c91254a9b91b92de6" target="id-ef2ec6bf05a24acd8c8972d114da5df2" archimateRelationship="id-0cdd52a6efb74ddfa90207194b0b58b2"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9b0bd6da4adb46ab8db9a1335e549504" source="id-f822720e38354f4c91254a9b91b92de6" target="id-93b845a230694ddf80ddb7dd05d86ecc" archimateRelationship="id-dd2de8944025481ea0e4b39f388f68ae"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-6292a137d27a44c2b1fccabf06754923" source="id-f822720e38354f4c91254a9b91b92de6" target="id-0a22afe5311641798b86938bb8620f63" archimateRelationship="id-7bddd7744d3f4a2f9fcdafd0c5b13284"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-ed8d5454ac814a0192e2e20611a8a192" source="id-f822720e38354f4c91254a9b91b92de6" target="id-297de49457cc4e26b6b56f8e21c6fbb9" archimateRelationship="id-d34c7f7113784e4eabb53d14fc79f0b7"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-57a1856d777a4d54b4213702da920337" source="id-f822720e38354f4c91254a9b91b92de6" target="id-b6dd7e818bcb40c197d5055b13183835" archimateRelationship="id-e39335fdd51c4fb3b2239eb73ceda056"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-d32e0b452f8e44c08eedfdb5152fa151" targetConnections="id-5b5cf8ff621b4cc5a7221e43ccc5b10a" archimateElement="id-33f50d89bf1c447f8d6302f6e8773c0f">
+          <bounds x="156" y="199" width="229" height="336"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e7f9f1916da14f8290c5bf70b96303ad" source="id-d32e0b452f8e44c08eedfdb5152fa151" target="id-065a2c43a1ba49c982d425b7c31d8752" archimateRelationship="id-c5c44d3687ec4783add5e7da64b08211">
+            <bendpoint startX="-216" startY="-366" endX="-277" endY="308"/>
+          </sourceConnection>
+          <child xsi:type="archimate:DiagramObject" id="id-efe76c7babe641fea2a02fb3027104eb" archimateElement="id-957c90af334148979239e4304ec4e6b2">
+            <bounds x="48" y="48" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-43846933674a45a583757c10607e2ae1" archimateElement="id-3fdef822c1d144d6b6b38cc407904e63">
+            <bounds x="48" y="120" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-ab77736ce7a1487a859b72aff1263f42" archimateElement="id-b8566058a06445b489a891dd98c3ba12">
+            <bounds x="48" y="192" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-74bb3b19db3c4818aa81eec168bfe5b0" archimateElement="id-f2ccfd16f4f24c0fbd58db482fc3d839">
+            <bounds x="41" y="264" width="133" height="60"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-20dbac8e3ac34804b76d067730bd6665" targetConnections="id-6c1400f8155e457db44eb446e53c120f" archimateElement="id-e55b47a23cc346968a42aa5ada2e04bb">
+          <bounds x="1272" y="72" width="133" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-bb4be914ccc44e31b3e0ba3499451ed9" source="id-20dbac8e3ac34804b76d067730bd6665" target="id-2cb5eee12a2a49dc816c55ad82fa6798" archimateRelationship="id-66424cbc7d7f425f84b7657dd88ac644"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-93b845a230694ddf80ddb7dd05d86ecc" targetConnections="id-9b0bd6da4adb46ab8db9a1335e549504" archimateElement="id-88aaa0c4e9534bf7be787447dc9ad2c8">
+          <bounds x="1873" y="408" width="120" height="49"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-8e145e8ead1845c2af2eb06e81b0478c" source="id-93b845a230694ddf80ddb7dd05d86ecc" target="id-6aae643679604249aa19ebaf8e00ca65" archimateRelationship="id-5023f5cec2e548e98bbe21f065feb651">
+            <bendpoint startX="830" startY="-173" endX="165" endY="848"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-0a22afe5311641798b86938bb8620f63" targetConnections="id-6292a137d27a44c2b1fccabf06754923" archimateElement="id-c77d87d7319a4e6b8c7d4ef64f6bf748">
+          <bounds x="732" y="180" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-4b1c3077d184413c954fa1784ebf2882" source="id-0a22afe5311641798b86938bb8620f63" target="id-cfc7fea36f3a49df910013355555fc71" archimateRelationship="id-a4b787df7f5a405e9d51790dd4e9c2eb"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-ef2ec6bf05a24acd8c8972d114da5df2" targetConnections="id-c10df89ea13a4ffea3f9edc9102e30f6 id-4dcd6f4c636a411abd59846b14a53167" archimateElement="id-55461f98f6ad467bb8e0c6ee286f0d71">
+          <bounds x="960" y="131" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-297de49457cc4e26b6b56f8e21c6fbb9" targetConnections="id-ed8d5454ac814a0192e2e20611a8a192 id-7abbf36e11d84c5c9afc1f509531f2b1 id-d9145447794e4e83841999979a82d8d8 id-e212507008844bc0b4937bef4cae4d62" archimateElement="id-5e4007934e8b4146aab25693277df9a0">
+          <bounds x="1932" y="270" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-4b8e84063983453da1eb37b7448c43d8" archimateElement="id-ca8daf9158134a6d88ad003eb4f9f98d">
+          <bounds x="1873" y="66" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e212507008844bc0b4937bef4cae4d62" source="id-4b8e84063983453da1eb37b7448c43d8" target="id-297de49457cc4e26b6b56f8e21c6fbb9" archimateRelationship="id-e3269de93f33429cacbb46555b8114a7"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0f1e5796978a401887a47f0cd3bc10d3" source="id-4b8e84063983453da1eb37b7448c43d8" target="id-0662b8a6b6434de0a5a6efe23eba8034" archimateRelationship="id-ed2963e1632d444bb37d32cb771be77a"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-0662b8a6b6434de0a5a6efe23eba8034" targetConnections="id-0f1e5796978a401887a47f0cd3bc10d3" archimateElement="id-d43e97a53c1046b19890c0a3812fdd69">
+          <bounds x="1644" y="48" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-42d2f33611fc41bdac60c3e7852c02ca" source="id-0662b8a6b6434de0a5a6efe23eba8034" target="id-4285ca533c04447f831211e56ecb8874" archimateRelationship="id-a7d727a1b57c4944b6635a7416a13817"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-d12bac0f4bc64d4a8af1acec1fd06655" targetConnections="id-8c24e62bf19348959a79a1b6d88dc199 id-b9887acccefc4de5b347689d8b3ab20e" archimateElement="id-6a998bccb1ca4c999611ad1d320d8fd8">
+          <bounds x="420" y="192" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-529d939480ff41f9b3deb9863b1347a4" source="id-d12bac0f4bc64d4a8af1acec1fd06655" target="id-f822720e38354f4c91254a9b91b92de6" archimateRelationship="id-1edfff81ee0c4f8bb1e357bd056837d2"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-e1c45b466e574e9a8103bab09c26b7ca" source="id-d12bac0f4bc64d4a8af1acec1fd06655" target="id-cfc7fea36f3a49df910013355555fc71" archimateRelationship="id-8503e030f4f44dcda86af8cf3ee007ff">
+            <bendpoint startX="-17" startY="-338" endX="-137" endY="-6"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-b6dd7e818bcb40c197d5055b13183835" targetConnections="id-57a1856d777a4d54b4213702da920337" archimateElement="id-5405443ac4fb412b99f75aae7028ca44">
+          <bounds x="588" y="180" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b9887acccefc4de5b347689d8b3ab20e" source="id-b6dd7e818bcb40c197d5055b13183835" target="id-d12bac0f4bc64d4a8af1acec1fd06655" archimateRelationship="id-c8de706e3ab54b728e76ab89ff852764"/>
+        </child>
+      </child>
+    </element>
+  </folder>
+  <profile name="External" id="id-d9bf2a167add4f3fb5558e3b4530fffc" conceptType="Stakeholder"/>
+  <profile name="Internal" id="id-5357ac1fd588440babaaf94facb3454c" conceptType="Stakeholder"/>
+</archimate:model>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:collaboration id="Collaboration_10he2wy" name="Nawigacja na wolne miejsca">
+    <bpmn:participant id="Participant_1bggiax" name="Kierowca" processRef="Process_1uhuy3b" />
+    <bpmn:participant id="Participant_0aq1koj" name="System ParkFlow" processRef="Process_16gbmdw" />
+    <bpmn:messageFlow id="Flow_0pka6x3" name="Miejsce parkingowe zajęte" sourceRef="Event_1ar8v6j" targetRef="Event_0ejtwea" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1uhuy3b" isExecutable="false">
+    <bpmn:manualTask id="Activity_1k3hdlt" name="Przejazd do strefy według tablic">
+      <bpmn:incoming>Flow_017beoi</bpmn:incoming>
+      <bpmn:outgoing>Flow_1afmcrs</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_0f8a1a3" name="Znalezienie zielonego wskaźnika">
+      <bpmn:incoming>Flow_1afmcrs</bpmn:incoming>
+      <bpmn:outgoing>Flow_1qbryb4</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_02d5yjy" name="Zajęcie wolnego miejsca">
+      <bpmn:incoming>Flow_1qbryb4</bpmn:incoming>
+      <bpmn:outgoing>Flow_1j02lih</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="Event_1ar8v6j" name="Pojazd zaparkowany">
+      <bpmn:incoming>Flow_1j02lih</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1hji971" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_017beoi" sourceRef="Event_0gx41so" targetRef="Activity_1k3hdlt" />
+    <bpmn:sequenceFlow id="Flow_1afmcrs" sourceRef="Activity_1k3hdlt" targetRef="Activity_0f8a1a3" />
+    <bpmn:sequenceFlow id="Flow_1qbryb4" sourceRef="Activity_0f8a1a3" targetRef="Activity_02d5yjy" />
+    <bpmn:sequenceFlow id="Flow_1j02lih" sourceRef="Activity_02d5yjy" targetRef="Event_1ar8v6j" />
+    <bpmn:startEvent id="Event_0gx41so" name="Wjazd na parking">
+      <bpmn:outgoing>Flow_017beoi</bpmn:outgoing>
+    </bpmn:startEvent>
+  </bpmn:process>
+  <bpmn:process id="Process_16gbmdw" isExecutable="true">
+    <bpmn:endEvent id="Event_10dimck" name="Miejsce parkingowe zajęte">
+      <bpmn:incoming>Flow_09qvoqz</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_05f6owd" name="Aktualizacja tablic LED">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="update-led-boards" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0qhogui</bpmn:incoming>
+      <bpmn:outgoing>Flow_09qvoqz</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:startEvent id="Event_0ejtwea" name="Zmiana stanu czujnika IoT">
+      <bpmn:outgoing>Flow_0qhogui</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1j64tf1" messageRef="Message_1kcq47j" />
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_09qvoqz" sourceRef="Activity_05f6owd" targetRef="Event_10dimck" />
+    <bpmn:sequenceFlow id="Flow_0qhogui" sourceRef="Event_0ejtwea" targetRef="Activity_05f6owd" />
+  </bpmn:process>
+  <bpmn:message id="Message_1kcq47j" name="Msg_ParkingSpotOccupied" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_10he2wy">
+      <bpmndi:BPMNShape id="Participant_1bggiax_di" bpmnElement="Participant_1bggiax" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1015" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0s1rws9" bpmnElement="Activity_1k3hdlt">
+        <dc:Bounds x="375" y="160" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1pu5c3c" bpmnElement="Activity_0f8a1a3">
+        <dc:Bounds x="535" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1slejup" bpmnElement="Activity_02d5yjy">
+        <dc:Bounds x="715" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ar8v6j_di" bpmnElement="Event_1ar8v6j">
+        <dc:Bounds x="892" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="877" y="145" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0gx41so_di" bpmnElement="Event_0gx41so" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="252" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="228" y="225" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_017beoi_di" bpmnElement="Flow_017beoi">
+        <di:waypoint x="288" y="200" />
+        <di:waypoint x="375" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1afmcrs_di" bpmnElement="Flow_1afmcrs">
+        <di:waypoint x="475" y="200" />
+        <di:waypoint x="535" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qbryb4_di" bpmnElement="Flow_1qbryb4">
+        <di:waypoint x="635" y="200" />
+        <di:waypoint x="715" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1j02lih_di" bpmnElement="Flow_1j02lih">
+        <di:waypoint x="815" y="200" />
+        <di:waypoint x="892" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_0aq1koj_di" bpmnElement="Participant_0aq1koj" isHorizontal="true">
+        <dc:Bounds x="160" y="420" width="1015" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_10dimck_di" bpmnElement="Event_10dimck" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1062" y="522" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1036" y="565" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_12x7x9f_di" bpmnElement="Activity_05f6owd">
+        <dc:Bounds x="840" y="500" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1sr2p2y_di" bpmnElement="Event_0ejtwea">
+        <dc:Bounds x="692" y="522" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="677" y="565" width="67" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_09qvoqz_di" bpmnElement="Flow_09qvoqz">
+        <di:waypoint x="940" y="540" />
+        <di:waypoint x="1062" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qhogui_di" bpmnElement="Flow_0qhogui">
+        <di:waypoint x="728" y="540" />
+        <di:waypoint x="840" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pka6x3_di" bpmnElement="Flow_0pka6x3">
+        <di:waypoint x="910" y="218" />
+        <di:waypoint x="910" y="290" />
+        <di:waypoint x="715" y="290" />
+        <di:waypoint x="715" y="523" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="735" y="366" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
