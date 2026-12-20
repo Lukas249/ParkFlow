@@ -1,0 +1,67 @@
+1. SKRÓTY I AKRONIMY
+
+ANPR - Automatic Number Plate Recognition
+Automatyczne rozpoznawanie tablic rejestracyjnych przez kamery sprzętowe przy szlabanach wjazdowych i wyjazdowych.
+
+EV - Electric Vehicle
+Samochód elektryczny korzystający ze stacji ładowania na terenie parkingu.
+
+IoT - Internet of Things
+Urządzenia brzegowe i infrastruktura sieciowa, m.in. czujniki zajętości miejsc parkingowych oraz sterowniki szlabanów.
+
+kWh - kilowatogodzina
+Jednostka zużytej energii elektrycznej z ładowarek EV, przypisywana do numeru rejestracyjnego i doliczana do kosztów postoju.
+
+LED - Light-Emitting Diode
+Technologia tablic informacyjnych wskazujących wolne miejsca parkingowe.
+
+ML - Machine Learning
+Lokalne modele uczenia maszynowego przetwarzające zdjęcia z kamer ANPR w celu odczytu tablic rejestracyjnych (wymagany próg pewności min. 85%).
+
+MQTT - Message Queuing Telemetry Transport
+Lekki protokół komunikacyjny szyny danych używany dla czujników zajętości i sterowników szlabanów.
+
+OCPP - Open Charge Point Protocol
+Standard komunikacji do integracji, autoryzacji i monitorowania ładowarek EV (w tym zużycia kWh).
+
+PCI-DSS - Payment Card Industry Data Security Standard
+Standard bezpieczeństwa płatności kartowych realizowanych przez zewnętrznego operatora płatności.
+
+QR - Quick Response code
+Kod dwuwymiarowy wykorzystywany do wystawiania e-paragonu oraz awaryjnego otwarcia szlabanu wyjazdowego (po weryfikacji kryptograficznej).
+
+2. POJĘCIA, ROLE I ELEMENTY SYSTEMU
+
+Administrator / Obsługa obiektu - pracownik reagujący na alerty systemowe (np. błędy odczytu tablic, duplikaty w bazie), weryfikujący zdjęcia i zarządzający sytuacjami krytycznymi (w tym zdalnym/ręcznym sterowaniem szlabanem i korektą danych).
+
+Aplikacja internetowa (dla administratorów) - narzędzie do zarządzania parkingiem oraz przeglądania pełnej historii zdarzeń (wjazdów, postoju, płatności, kWh) na potrzeby obsługi reklamacji.
+
+Aplikacja mobilna (dla kierowców) - kanał zdalnego opłacania postoju i ładowania EV, prezentujący m.in. regulamin, cennik oraz informacje o administratorze danych osobowych.
+
+Automatyczna kasa parkingowa - urządzenie umożliwiające opłacenie postoju i ładowania (gotówką lub bezgotówkowo) oraz wystawienie e-paragonu (kod QR).
+
+Autonomia lokalna - zdolność obiektu do utrzymania podstawowych operacji (np. pracy szlabanów i czujników) dzięki oddzieleniu warstwy fizycznej od logiki biznesowej, lokalnym serwerom/bazom, redundantnemu środowisku brzegowemu oraz asynchronicznej synchronizacji z chmurą.
+
+Czas buforowy - 15-minutowy okres po opłaceniu usługi na opuszczenie parkingu. Jego przekroczenie zmienia status pojazdu na "Nieopłacony" i wznawia naliczanie opłaty.
+
+Dostawca Energii - podmiot dostarczający energię elektryczną do stacji ładowania EV i rozliczany za zużyte kWh.
+
+e-paragon - elektroniczny dokument potwierdzający transakcję (w postaci kodu QR), wystawiany zgodnie z krajowymi przepisami fiskalnymi.
+
+Kamera ANPR - kamera sprzętowa przy bramce wjazdowej lub wyjazdowej wykonująca zdjęcie tablicy rejestracyjnej do analizy przez model ML.
+
+Kierowca - użytkownik parkingu i stacji ładowania EV opłacający czas postoju oraz zużytą energię.
+
+Operator Parkingu - podmiot nadzorujący infrastrukturę parkingową i czerpiący przychody z opłat.
+
+Operator Płatności - zewnętrzny podmiot przetwarzający transakcje bezgotówkowe zgodnie z wymogami PCI-DSS.
+
+Połączona sesja ładowania EV - proces ładowania powiązany z otwartą sesją parkingową pojazdu (po weryfikacji numeru rejestracyjnego), w którym zużycie kWh jest doliczane do kosztów postoju.
+
+Próg pewności odczytu (85%) - minimalny poziom wiarygodności rozpoznania tablicy przez ML wymagany do automatycznego otwarcia szlabanu. Wynik poniżej 85% skutkuje odmową (przy wjeździe) lub pozostawieniem szlabanu opuszczonego (przy wyjeździe).
+
+Retencja danych i logów (30 dni) - okres przechowywania logów z urządzeń brzegowych oraz pełnej historii zdarzeń w chmurze (z możliwością rozpatrywania reklamacji w terminie do 14 dni od zdarzenia). Po 30 dniach numer rejestracyjny i zdjęcie tablicy są usuwane z lokalnej bazy.
+
+Status "Opłacono" - stan przypisywany tablicy rejestracyjnej po autoryzacji płatności, uruchamiający 15-minutowy czas buforowy na wyjazd.
+
+Weryfikacja kryptograficzna QR - mechanizm sprawdzania kodu QR w czytniku przy szlabanie wyjazdowym, pozwalający na awaryjne otwarcie szlabanu np. przy awarii kamery ANPR, serwera lub bazy danych.
